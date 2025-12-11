@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Kanban Board</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+    <style>
+        .kanban-board {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            min-height: 600px;
+        }
+        .kanban-column {
+            min-width: 300px;
+            flex-shrink: 0;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .kanban-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .kanban-title {
+            font-weight: 600;
+            margin: 0;
+            flex-grow: 1;
+        }
+        .task-count {
+            background: var(--bs-primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .kanban-cards {
+            min-height: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .kanban-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: grab;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        .kanban-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .kanban-card.dragging {
+            opacity: 0.5;
+            cursor: grabbing;
+        }
+        .kanban-card.priority-high {
+            border-left-color: #dc3545;
+        }
+        .kanban-card.priority-medium {
+            border-left-color: #fd7e14;
+        }
+        .kanban-card.priority-low {
+            border-left-color: #198754;
+        }
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .card-description {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+        }
+        .card-assignee {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .avatar-sm {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--bs-primary), #6f42c1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .due-date {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .due-date.overdue {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+        .card-tags {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        .tag-frontend { background: #e3f2fd; color: #1976d2; }
+        .tag-backend { background: #e8f5e8; color: #388e3c; }
+        .tag-design { background: #fce4ec; color: #c2185b; }
+        .tag-bug { background: #ffebee; color: #d32f2f; }
+        .tag-feature { background: #fff3e0; color: #f57c00; }
+        .add-card-btn {
+            width: 100%;
+            border: 2px dashed #dee2e6;
+            background: transparent;
+            color: #6c757d;
+            padding: 12px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .add-card-btn:hover {
+            border-color: var(--bs-primary);
+            color: var(--bs-primary);
+            background: rgba(13, 110, 253, 0.05);
+        }
+        .kanban-stats {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--bs-primary), #6f42c1);
+            color: white;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .progress-ring {
+            width: 60px;
+            height: 60px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="d-flex align-items-center flex-grow-1">
+                    <h5 class="mb-0 me-3">
+                        <i class="bi bi-kanban text-primary me-2"></i>
+                        Project Board
+                    </h5>
+                    
+                    <div class="btn-group me-3" role="group">
+                        <button type="button" class="btn btn-outline-primary active">
+                            <i class="bi bi-kanban me-1"></i>
+                            Board View
+                        </button>
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="bi bi-list-ul me-1"></i>
+                            List View
+                        </button>
+                        <button type="button" class="btn btn-outline-primary">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            Timeline
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="bi bi-funnel me-1"></i>
+                            Filter
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Assigned to Me</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-exclamation-triangle me-2"></i>High Priority</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-calendar-event me-2"></i>Due Today</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-x-circle me-2"></i>Clear Filters</a></li>
+                        </ul>
+                    </div>
+                    
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#taskModal">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Add Task
+                    </button>
+                    
+                    <div class="navbar-nav">
+                        <div class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                                <div class="avatar me-2">
+                                    <i class="bi bi-person-circle fs-4"></i>
+                                </div>
+                                <span>Admin User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Kanban Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Project Stats -->
+                <div class="kanban-stats mb-4">
+                    <div class="row">
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <div class="stat-card">
+                                <div class="stat-number">24</div>
+                                <div class="stat-label">Total Tasks</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h4 class="mb-0 text-success">18</h4>
+                                    <small class="text-muted">Completed</small>
+                                </div>
+                                <div class="progress-ring">
+                                    <svg width="60" height="60">
+                                        <circle cx="30" cy="30" r="25" stroke="#e9ecef" stroke-width="4" fill="none"/>
+                                        <circle cx="30" cy="30" r="25" stroke="#198754" stroke-width="4" fill="none"
+                                                stroke-dasharray="157" stroke-dashoffset="39" stroke-linecap="round"
+                                                transform="rotate(-90 30 30)"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 mb-md-0">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h4 class="mb-0 text-warning">4</h4>
+                                    <small class="text-muted">In Progress</small>
+                                </div>
+                                <div>
+                                    <i class="bi bi-clock-history display-6 text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h4 class="mb-0 text-danger">2</h4>
+                                    <small class="text-muted">Overdue</small>
+                                </div>
+                                <div>
+                                    <i class="bi bi-exclamation-triangle display-6 text-danger"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanban Board -->
+                <div class="kanban-board">
+                    <!-- Backlog Column -->
+                    <div class="kanban-column" data-status="backlog">
+                        <div class="kanban-header">
+                            <h6 class="kanban-title text-secondary">
+                                <i class="bi bi-list-task me-2"></i>
+                                Backlog
+                            </h6>
+                            <span class="task-count">5</span>
+                        </div>
+                        <div class="kanban-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div class="kanban-card priority-medium" draggable="true" ondragstart="drag(event)" id="task1">
+                                <div class="card-tags">
+                                    <span class="tag tag-feature">Feature</span>
+                                    <span class="tag tag-frontend">Frontend</span>
+                                </div>
+                                <h6 class="card-title">User Authentication System</h6>
+                                <p class="card-description">Implement OAuth2 login with social media integration and two-factor authentication.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">JD</div>
+                                        <span>John Doe</span>
+                                    </div>
+                                    <div class="due-date">Dec 20</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanban-card priority-low" draggable="true" ondragstart="drag(event)" id="task2">
+                                <div class="card-tags">
+                                    <span class="tag tag-design">Design</span>
+                                </div>
+                                <h6 class="card-title">Mobile App Wireframes</h6>
+                                <p class="card-description">Create detailed wireframes for the mobile application interface and user experience.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">SW</div>
+                                        <span>Sarah Wilson</span>
+                                    </div>
+                                    <div class="due-date">Dec 25</div>
+                                </div>
+                            </div>
+                            
+                            <button class="add-card-btn" onclick="addNewTask('backlog')">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- To Do Column -->
+                    <div class="kanban-column" data-status="todo">
+                        <div class="kanban-header">
+                            <h6 class="kanban-title text-primary">
+                                <i class="bi bi-circle me-2"></i>
+                                To Do
+                            </h6>
+                            <span class="task-count">6</span>
+                        </div>
+                        <div class="kanban-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div class="kanban-card priority-high" draggable="true" ondragstart="drag(event)" id="task3">
+                                <div class="card-tags">
+                                    <span class="tag tag-bug">Bug Fix</span>
+                                    <span class="tag tag-backend">Backend</span>
+                                </div>
+                                <h6 class="card-title">Fix Database Connection Issue</h6>
+                                <p class="card-description">Resolve intermittent database connection timeouts affecting user sessions.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">MJ</div>
+                                        <span>Mike Johnson</span>
+                                    </div>
+                                    <div class="due-date overdue">Dec 10</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanban-card priority-medium" draggable="true" ondragstart="drag(event)" id="task4">
+                                <div class="card-tags">
+                                    <span class="tag tag-feature">Feature</span>
+                                    <span class="tag tag-frontend">Frontend</span>
+                                </div>
+                                <h6 class="card-title">Dashboard Analytics</h6>
+                                <p class="card-description">Build interactive charts and graphs for the main dashboard analytics section.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">EB</div>
+                                        <span>Emily Brown</span>
+                                    </div>
+                                    <div class="due-date">Dec 18</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanban-card priority-low" draggable="true" ondragstart="drag(event)" id="task5">
+                                <div class="card-tags">
+                                    <span class="tag tag-feature">Feature</span>
+                                </div>
+                                <h6 class="card-title">Email Notifications</h6>
+                                <p class="card-description">Set up automated email notifications for user actions and system updates.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">AD</div>
+                                        <span>Alex Davis</span>
+                                    </div>
+                                    <div class="due-date">Dec 22</div>
+                                </div>
+                            </div>
+                            
+                            <button class="add-card-btn" onclick="addNewTask('todo')">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- In Progress Column -->
+                    <div class="kanban-column" data-status="progress">
+                        <div class="kanban-header">
+                            <h6 class="kanban-title text-warning">
+                                <i class="bi bi-arrow-clockwise me-2"></i>
+                                In Progress
+                            </h6>
+                            <span class="task-count">4</span>
+                        </div>
+                        <div class="kanban-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div class="kanban-card priority-high" draggable="true" ondragstart="drag(event)" id="task6">
+                                <div class="card-tags">
+                                    <span class="tag tag-feature">Feature</span>
+                                    <span class="tag tag-backend">Backend</span>
+                                </div>
+                                <h6 class="card-title">API Development</h6>
+                                <p class="card-description">Develop RESTful API endpoints for user management and data operations.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">CS</div>
+                                        <span>Chris Smith</span>
+                                    </div>
+                                    <div class="due-date">Dec 15</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanban-card priority-medium" draggable="true" ondragstart="drag(event)" id="task7">
+                                <div class="card-tags">
+                                    <span class="tag tag-design">Design</span>
+                                    <span class="tag tag-frontend">Frontend</span>
+                                </div>
+                                <h6 class="card-title">Responsive Layout</h6>
+                                <p class="card-description">Optimize website layout for mobile devices and tablet screens.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">LL</div>
+                                        <span>Lisa Lee</span>
+                                    </div>
+                                    <div class="due-date">Dec 16</div>
+                                </div>
+                            </div>
+                            
+                            <button class="add-card-btn" onclick="addNewTask('progress')">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Review Column -->
+                    <div class="kanban-column" data-status="review">
+                        <div class="kanban-header">
+                            <h6 class="kanban-title text-info">
+                                <i class="bi bi-eye me-2"></i>
+                                Review
+                            </h6>
+                            <span class="task-count">3</span>
+                        </div>
+                        <div class="kanban-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div class="kanban-card priority-medium" draggable="true" ondragstart="drag(event)" id="task8">
+                                <div class="card-tags">
+                                    <span class="tag tag-feature">Feature</span>
+                                    <span class="tag tag-frontend">Frontend</span>
+                                </div>
+                                <h6 class="card-title">Search Functionality</h6>
+                                <p class="card-description">Advanced search with filters, sorting, and autocomplete suggestions.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">RT</div>
+                                        <span>Ryan Taylor</span>
+                                    </div>
+                                    <div class="due-date">Dec 12</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanban-card priority-low" draggable="true" ondragstart="drag(event)" id="task9">
+                                <div class="card-tags">
+                                    <span class="tag tag-backend">Backend</span>
+                                </div>
+                                <h6 class="card-title">Performance Optimization</h6>
+                                <p class="card-description">Optimize database queries and implement caching strategies.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">KW</div>
+                                        <span>Kate Wilson</span>
+                                    </div>
+                                    <div class="due-date">Dec 14</div>
+                                </div>
+                            </div>
+                            
+                            <button class="add-card-btn" onclick="addNewTask('review')">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Done Column -->
+                    <div class="kanban-column" data-status="done">
+                        <div class="kanban-header">
+                            <h6 class="kanban-title text-success">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Done
+                            </h6>
+                            <span class="task-count">6</span>
+                        </div>
+                        <div class="kanban-cards" ondrop="drop(event)" ondragover="allowDrop(event)">
+                            <div class="kanban-card priority-high" draggable="true" ondragstart="drag(event)" id="task10">
+                                <div class="card-tags">
+                                    <span class="tag tag-feature">Feature</span>
+                                    <span class="tag tag-frontend">Frontend</span>
+                                </div>
+                                <h6 class="card-title">Landing Page Design</h6>
+                                <p class="card-description">Complete responsive landing page with hero section and call-to-action buttons.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">JM</div>
+                                        <span>Jane Martin</span>
+                                    </div>
+                                    <div class="due-date">Dec 8</div>
+                                </div>
+                            </div>
+                            
+                            <div class="kanban-card priority-medium" draggable="true" ondragstart="drag(event)" id="task11">
+                                <div class="card-tags">
+                                    <span class="tag tag-backend">Backend</span>
+                                </div>
+                                <h6 class="card-title">User Registration</h6>
+                                <p class="card-description">Backend logic for user registration with email verification.</p>
+                                <div class="card-meta">
+                                    <div class="card-assignee">
+                                        <div class="avatar-sm">DN</div>
+                                        <span>David Nelson</span>
+                                    </div>
+                                    <div class="due-date">Dec 5</div>
+                                </div>
+                            </div>
+                            
+                            <button class="add-card-btn" onclick="addNewTask('done')">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Add Task
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal fade" id="taskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add New Task
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Task Title</label>
+                            <input type="text" class="form-control" placeholder="Enter task title">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Task description"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select">
+                                    <option>Backlog</option>
+                                    <option>To Do</option>
+                                    <option>In Progress</option>
+                                    <option>Review</option>
+                                    <option>Done</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select">
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option>High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Assignee</label>
+                                <select class="form-select">
+                                    <option>John Doe</option>
+                                    <option>Sarah Wilson</option>
+                                    <option>Mike Johnson</option>
+                                    <option>Emily Brown</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Due Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tags</label>
+                            <select class="form-select" multiple>
+                                <option>Frontend</option>
+                                <option>Backend</option>
+                                <option>Design</option>
+                                <option>Bug Fix</option>
+                                <option>Feature</option>
+                            </select>
+                            <small class="text-muted">Hold Ctrl to select multiple tags</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="createTask()">Create Task</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        let draggedElement = null;
+        
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+        
+        function drag(ev) {
+            draggedElement = ev.target;
+            ev.target.classList.add('dragging');
+        }
+        
+        function drop(ev) {
+            ev.preventDefault();
+            if (draggedElement && ev.target.classList.contains('kanban-cards')) {
+                ev.target.appendChild(draggedElement);
+                draggedElement.classList.remove('dragging');
+                
+                // Update task count
+                updateTaskCounts();
+                
+                // Show success message
+                showNotification('Task moved successfully!', 'success');
+            }
+            draggedElement = null;
+        }
+        
+        function updateTaskCounts() {
+            document.querySelectorAll('.kanban-column').forEach(column => {
+                const count = column.querySelectorAll('.kanban-card').length;
+                const countElement = column.querySelector('.task-count');
+                countElement.textContent = count;
+            });
+        }
+        
+        function addNewTask(status) {
+            const modal = new bootstrap.Modal(document.getElementById('taskModal'));
+            modal.show();
+        }
+        
+        function createTask() {
+            // This would typically send data to a server
+            const modal = bootstrap.Modal.getInstance(document.getElementById('taskModal'));
+            modal.hide();
+            
+            showNotification('Task created successfully!', 'success');
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Add click handlers for task cards
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.kanban-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('.card-assignee') || e.target.closest('.due-date')) {
+                        return; // Don't trigger on meta elements
+                    }
+                    
+                    // Here you could open a task detail modal
+                    console.log('Task clicked:', this.id);
+                });
+            });
+            
+            // Initialize task counts
+            updateTaskCounts();
+        });
+        
+        // Prevent drag on click areas
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.card-assignee') || e.target.closest('.due-date') || e.target.closest('.card-tags')) {
+                e.stopPropagation();
+            }
+        });
+    </script>
+</body>
+</html>

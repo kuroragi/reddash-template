@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinners & Loading - Dashboard Template</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+    
+    <style>
+        /* Custom Spinner Animations */
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
+            40%, 43% { transform: translateY(-30px); }
+            70% { transform: translateY(-15px); }
+        }
+        
+        @keyframes slideIn {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        .spinner-slow { animation: spin-slow 2s linear infinite; }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .bounce-loader { animation: bounce 2s infinite; }
+        
+        .dots-loader {
+            display: inline-block;
+        }
+        
+        .dots-loader span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--bs-primary);
+            margin: 0 2px;
+            animation: bounce 1.4s ease-in-out infinite both;
+        }
+        
+        .dots-loader span:nth-child(1) { animation-delay: -0.32s; }
+        .dots-loader span:nth-child(2) { animation-delay: -0.16s; }
+        
+        .wave-loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            position: relative;
+        }
+        
+        .wave-loader span {
+            display: block;
+            position: absolute;
+            width: 8px;
+            height: 100%;
+            background: var(--bs-primary);
+            left: 50%;
+            margin-left: -4px;
+            animation: wave 1.2s infinite ease-in-out;
+        }
+        
+        .wave-loader span:nth-child(1) { animation-delay: -1.1s; }
+        .wave-loader span:nth-child(2) { animation-delay: -1.0s; }
+        .wave-loader span:nth-child(3) { animation-delay: -0.9s; }
+        .wave-loader span:nth-child(4) { animation-delay: -0.8s; }
+        .wave-loader span:nth-child(5) { animation-delay: -0.7s; }
+        
+        @keyframes wave {
+            0%, 40%, 100% { transform: scaleY(0.4); }
+            20% { transform: scaleY(1.0); }
+        }
+        
+        .skeleton-loader {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .progress-circle {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+        
+        .progress-circle svg {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle circle {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+        }
+        
+        .progress-bg { stroke: #e9ecef; }
+        .progress-bar-circle { 
+            stroke: var(--bs-primary);
+            stroke-dasharray: 188.4;
+            stroke-dashoffset: 188.4;
+            animation: progress-animation 3s ease-in-out infinite;
+        }
+        
+        @keyframes progress-animation {
+            0% { stroke-dashoffset: 188.4; }
+            50% { stroke-dashoffset: 47.1; }
+            100% { stroke-dashoffset: 188.4; }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .btn-gradient-primary {
+            background: linear-gradient(45deg, var(--bs-primary), #ff6b6b);
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link active" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-link text-dark" id="sidebarToggle">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Spinners & Loading</h1>
+                        <p class="text-muted">Various loading indicators and spinner animations</p>
+                    </div>
+                </div>
+
+                <!-- Bootstrap Spinners -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>
+                                    Bootstrap Spinners
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="spinner-border text-primary mb-2" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <div class="small">Primary Spinner</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="spinner-border text-success mb-2" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <div class="small">Success Spinner</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="spinner-grow text-warning mb-2" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <div class="small">Growing Spinner</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="spinner-border spinner-border-sm text-danger mb-2" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <div class="small">Small Spinner</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Spinners -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-magic me-2"></i>
+                                    Custom Spinners
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="spinner-border spinner-slow text-primary mb-2" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <div class="small">Slow Spinner</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="pulse-glow mb-2">
+                                                <i class="bi bi-heart-fill text-danger" style="font-size: 2rem;"></i>
+                                            </div>
+                                            <div class="small">Pulse Glow</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="dots-loader mb-2">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                            <div class="small">Dot Loader</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 text-center">
+                                        <div class="p-3 border rounded">
+                                            <div class="wave-loader mb-2">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                            <div class="small">Wave Loader</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Indicators -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-bar-chart-steps me-2"></i>
+                                    Progress Indicators
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h6>Linear Progress</h6>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 25%"></div>
+                                        </div>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" role="progressbar" style="width: 50%"></div>
+                                        </div>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 75%"></div>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-danger progress-bar-striped" role="progressbar" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 text-center">
+                                        <h6>Circular Progress</h6>
+                                        <div class="progress-circle mx-auto">
+                                            <svg width="60" height="60">
+                                                <circle cx="30" cy="30" r="30" class="progress-bg"></circle>
+                                                <circle cx="30" cy="30" r="30" class="progress-bar-circle"></circle>
+                                            </svg>
+                                            <div class="position-absolute top-50 start-50 translate-middle">
+                                                <small>75%</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skeleton Loaders -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-square me-2"></i>
+                                    Skeleton Loaders
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="skeleton-loader rounded-circle me-3" style="width: 50px; height: 50px;"></div>
+                                            <div class="flex-grow-1">
+                                                <div class="skeleton-loader mb-2 rounded" style="height: 20px; width: 70%;"></div>
+                                                <div class="skeleton-loader rounded" style="height: 15px; width: 50%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="skeleton-loader mb-2 rounded" style="height: 15px;"></div>
+                                        <div class="skeleton-loader mb-2 rounded" style="height: 15px; width: 85%;"></div>
+                                        <div class="skeleton-loader rounded" style="height: 15px; width: 60%;"></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="skeleton-loader mb-3 rounded" style="height: 120px;"></div>
+                                        <div class="skeleton-loader mb-2 rounded" style="height: 20px; width: 80%;"></div>
+                                        <div class="skeleton-loader rounded" style="height: 15px; width: 90%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Buttons -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-cursor me-2"></i>
+                                    Loading Buttons
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <button class="btn btn-primary w-100" onclick="loadingButton(this)">
+                                            <i class="bi bi-download me-2"></i>
+                                            Download
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-success w-100" onclick="loadingButton(this)">
+                                            <i class="bi bi-cloud-upload me-2"></i>
+                                            Upload
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-warning w-100" onclick="loadingButton(this)">
+                                            <i class="bi bi-gear me-2"></i>
+                                            Process
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button class="btn btn-info w-100" onclick="loadingButton(this)">
+                                            <i class="bi bi-arrow-repeat me-2"></i>
+                                            Refresh
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Overlays -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-layers me-2"></i>
+                                    Loading Overlays
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-primary w-100" onclick="showLoadingOverlay()">
+                                            <i class="bi bi-eye me-2"></i>
+                                            Show Loading Overlay
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-success w-100" onclick="showPageLoader()">
+                                            <i class="bi bi-hourglass me-2"></i>
+                                            Page Loader
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-outline-warning w-100" onclick="simulateDataLoad()">
+                                            <i class="bi bi-database me-2"></i>
+                                            Simulate Data Load
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        <strong>Tip:</strong> Click the buttons above to see different loading overlay examples.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        // Loading button functionality
+        function loadingButton(button) {
+            const originalContent = button.innerHTML;
+            const originalClass = button.className;
+            
+            // Change to loading state
+            button.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading...';
+            button.disabled = true;
+            button.className = button.className.replace(/btn-\w+/, 'btn-secondary');
+            
+            // Simulate loading for 3 seconds
+            setTimeout(() => {
+                button.innerHTML = originalContent;
+                button.disabled = false;
+                button.className = originalClass;
+                
+                // Show success feedback
+                const successIcon = '<i class="bi bi-check-circle me-2"></i>Complete!';
+                button.innerHTML = successIcon;
+                button.className = button.className.replace(/btn-\w+/, 'btn-success');
+                
+                // Reset after 1 second
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.className = originalClass;
+                }, 1000);
+            }, 3000);
+        }
+        
+        // Loading overlay functionality
+        function showLoadingOverlay() {
+            const overlay = document.createElement('div');
+            overlay.className = 'loading-overlay';
+            overlay.innerHTML = `
+                <div class="text-center text-white">
+                    <div class="spinner-border mb-3" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <h4>Loading...</h4>
+                    <p>Please wait while we process your request</p>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            setTimeout(() => {
+                overlay.remove();
+            }, 3000);
+        }
+        
+        function showPageLoader() {
+            const overlay = document.createElement('div');
+            overlay.className = 'loading-overlay';
+            overlay.innerHTML = `
+                <div class="text-center text-white">
+                    <div class="progress-circle mb-3 mx-auto">
+                        <svg width="80" height="80">
+                            <circle cx="40" cy="40" r="35" class="progress-bg" style="stroke-width: 6;"></circle>
+                            <circle cx="40" cy="40" r="35" class="progress-bar-circle" style="stroke-width: 6;"></circle>
+                        </svg>
+                    </div>
+                    <h4>Loading Page</h4>
+                    <p>Preparing your content...</p>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            setTimeout(() => {
+                overlay.remove();
+            }, 4000);
+        }
+        
+        function simulateDataLoad() {
+            const card = event.target.closest('.card');
+            const cardBody = card.querySelector('.card-body');
+            const originalContent = cardBody.innerHTML;
+            
+            // Show skeleton loading
+            cardBody.innerHTML = `
+                <div class="text-center py-4">
+                    <div class="dots-loader mb-3">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <h5>Loading Data...</h5>
+                    <p class="text-muted">Fetching information from server</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="skeleton-loader mb-2 rounded mx-auto" style="height: 60px; width: 80%;"></div>
+                            <div class="skeleton-loader rounded mx-auto" style="height: 15px; width: 60%;"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="skeleton-loader mb-2 rounded mx-auto" style="height: 60px; width: 80%;"></div>
+                            <div class="skeleton-loader rounded mx-auto" style="height: 15px; width: 60%;"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="skeleton-loader mb-2 rounded mx-auto" style="height: 60px; width: 80%;"></div>
+                            <div class="skeleton-loader rounded mx-auto" style="height: 15px; width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                cardBody.innerHTML = originalContent;
+                // Show success message
+                if (window.dashboardUtils && window.dashboardUtils.showToast) {
+                    window.dashboardUtils.showToast('Data loaded successfully!', 'success');
+                }
+            }, 5000);
+        }
+        
+        // Animate progress bars on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 2s ease-in-out';
+                    bar.style.width = width;
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

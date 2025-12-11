@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Tables</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link active" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="row mb-4">
+                    <div class="col">
+                        <h1 class="h3 mb-0">Tables</h1>
+                        <p class="text-muted">Data tables and layouts</p>
+                    </div>
+                </div>
+
+                <!-- Basic Table -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Basic Table</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>First Name</th>
+                                                <th>Last Name</th>
+                                                <th>Email</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>John</td>
+                                                <td>Doe</td>
+                                                <td>john@example.com</td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-secondary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Jane</td>
+                                                <td>Smith</td>
+                                                <td>jane@example.com</td>
+                                                <td><span class="badge bg-warning">Pending</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-secondary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Bob</td>
+                                                <td>Johnson</td>
+                                                <td>bob@example.com</td>
+                                                <td><span class="badge bg-danger">Inactive</span></td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-secondary">
+                                                        <i class="bi bi-pencil"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Striped Table -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">Product Inventory</h5>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="bi bi-plus me-1"></i>
+                                    Add Product
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Product ID</th>
+                                                <th>Product Name</th>
+                                                <th>Category</th>
+                                                <th>Price</th>
+                                                <th>Stock</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>#PRD001</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-light rounded p-2 me-2">
+                                                            <i class="bi bi-laptop text-muted"></i>
+                                                        </div>
+                                                        <div>
+                                                            <div class="fw-semibold">MacBook Pro</div>
+                                                            <small class="text-muted">13-inch, M2 chip</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Electronics</td>
+                                                <td>$1,299.00</td>
+                                                <td>25</td>
+                                                <td><span class="badge bg-success">In Stock</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#PRD002</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-light rounded p-2 me-2">
+                                                            <i class="bi bi-phone text-muted"></i>
+                                                        </div>
+                                                        <div>
+                                                            <div class="fw-semibold">iPhone 15</div>
+                                                            <small class="text-muted">128GB, Blue</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Electronics</td>
+                                                <td>$799.00</td>
+                                                <td>5</td>
+                                                <td><span class="badge bg-warning">Low Stock</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#PRD003</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-light rounded p-2 me-2">
+                                                            <i class="bi bi-headphones text-muted"></i>
+                                                        </div>
+                                                        <div>
+                                                            <div class="fw-semibold">AirPods Pro</div>
+                                                            <small class="text-muted">2nd Generation</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Audio</td>
+                                                <td>$249.00</td>
+                                                <td>0</td>
+                                                <td><span class="badge bg-danger">Out of Stock</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>#PRD004</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="bg-light rounded p-2 me-2">
+                                                            <i class="bi bi-watch text-muted"></i>
+                                                        </div>
+                                                        <div>
+                                                            <div class="fw-semibold">Apple Watch</div>
+                                                            <small class="text-muted">Series 9, 45mm</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>Wearables</td>
+                                                <td>$399.00</td>
+                                                <td>12</td>
+                                                <td><span class="badge bg-success">In Stock</span></td>
+                                                <td>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-sm btn-outline-primary">
+                                                            <i class="bi bi-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-secondary">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <nav aria-label="Table pagination">
+                                    <ul class="pagination justify-content-end mb-0">
+                                        <li class="page-item disabled">
+                                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                        </li>
+                                        <li class="page-item active">
+                                            <a class="page-link" href="#">1</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">2</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">3</a>
+                                        </li>
+                                        <li class="page-item">
+                                            <a class="page-link" href="#">Next</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Table with Search -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                                        <h5 class="card-title mb-0">Customer Database</h5>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" placeholder="Search customers..." id="customerSearch">
+                                            <button class="btn btn-outline-secondary" type="button">
+                                                <i class="bi bi-search"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>
+                                                    <input class="form-check-input" type="checkbox" id="selectAll">
+                                                </th>
+                                                <th>Customer</th>
+                                                <th>Email</th>
+                                                <th>Phone</th>
+                                                <th>Location</th>
+                                                <th>Orders</th>
+                                                <th>Total Spent</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="customerTable">
+                                            <tr>
+                                                <td>
+                                                    <input class="form-check-input" type="checkbox">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar-circle bg-primary text-white me-2">JD</div>
+                                                        <div>
+                                                            <div class="fw-semibold">John Doe</div>
+                                                            <small class="text-muted">Customer since 2023</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>john.doe@email.com</td>
+                                                <td>+1 234 567 8900</td>
+                                                <td>New York, US</td>
+                                                <td>15</td>
+                                                <td>$2,450.00</td>
+                                                <td><span class="badge bg-success">VIP</span></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            Actions
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Profile</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>Send Email</a></li>
+                                                            <li><hr class="dropdown-divider"></li>
+                                                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <input class="form-check-input" type="checkbox">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar-circle bg-success text-white me-2">JS</div>
+                                                        <div>
+                                                            <div class="fw-semibold">Jane Smith</div>
+                                                            <small class="text-muted">Customer since 2022</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>jane.smith@email.com</td>
+                                                <td>+1 234 567 8901</td>
+                                                <td>Los Angeles, US</td>
+                                                <td>8</td>
+                                                <td>$1,230.00</td>
+                                                <td><span class="badge bg-primary">Regular</span></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            Actions
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Profile</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>Send Email</a></li>
+                                                            <li><hr class="dropdown-divider"></li>
+                                                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <input class="form-check-input" type="checkbox">
+                                                </td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="avatar-circle bg-warning text-white me-2">BJ</div>
+                                                        <div>
+                                                            <div class="fw-semibold">Bob Johnson</div>
+                                                            <small class="text-muted">Customer since 2024</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>bob.johnson@email.com</td>
+                                                <td>+1 234 567 8902</td>
+                                                <td>Chicago, US</td>
+                                                <td>3</td>
+                                                <td>$580.00</td>
+                                                <td><span class="badge bg-secondary">New</span></td>
+                                                <td>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                                            Actions
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-eye me-2"></i>View Profile</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                                            <li><a class="dropdown-item" href="#"><i class="bi bi-envelope me-2"></i>Send Email</a></li>
+                                                            <li><hr class="dropdown-divider"></li>
+                                                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div class="text-muted">
+                                        Showing 1 to 3 of 3 entries
+                                    </div>
+                                    <div class="btn-group">
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="bi bi-download me-1"></i>
+                                            Export
+                                        </button>
+                                        <button class="btn btn-outline-secondary btn-sm">
+                                            <i class="bi bi-printer me-1"></i>
+                                            Print
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    <script>
+        // Additional table functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Customer search functionality
+            const searchInput = document.getElementById('customerSearch');
+            const tableRows = document.querySelectorAll('#customerTable tr');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase();
+                    
+                    tableRows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        if (text.includes(searchTerm)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            }
+            
+            // Select all checkbox functionality
+            const selectAllCheckbox = document.getElementById('selectAll');
+            const rowCheckboxes = document.querySelectorAll('tbody input[type="checkbox"]');
+            
+            if (selectAllCheckbox) {
+                selectAllCheckbox.addEventListener('change', function() {
+                    rowCheckboxes.forEach(checkbox => {
+                        checkbox.checked = this.checked;
+                    });
+                });
+            }
+        });
+    </script>
+
+    <style>
+        .avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+    </style>
+</body>
+</html>

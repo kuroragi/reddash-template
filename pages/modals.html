@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modals - Dashboard Template</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link active" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-link text-dark" id="sidebarToggle">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle fs-5"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Modals</h1>
+                        <p class="text-muted">Various modal dialogs and overlays</p>
+                    </div>
+                </div>
+
+                <!-- Basic Modals -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-window me-2"></i>
+                                    Basic Modals
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#basicModal">
+                                            <i class="bi bi-info-circle me-2"></i>
+                                            Basic Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#successModal">
+                                            <i class="bi bi-check-circle me-2"></i>
+                                            Success Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-danger w-100" data-bs-toggle="modal" data-bs-target="#dangerModal">
+                                            <i class="bi bi-exclamation-triangle me-2"></i>
+                                            Danger Modal
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sized Modals -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-arrows-angle-expand me-2"></i>
+                                    Sized Modals
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#smallModal">
+                                            <i class="bi bi-window me-2"></i>
+                                            Small Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#largeModal">
+                                            <i class="bi bi-window-plus me-2"></i>
+                                            Large Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#extraLargeModal">
+                                            <i class="bi bi-window-fullscreen me-2"></i>
+                                            Extra Large Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#fullscreenModal">
+                                            <i class="bi bi-fullscreen me-2"></i>
+                                            Fullscreen Modal
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Modals -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-stars me-2"></i>
+                                    Advanced Modals
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#confirmModal">
+                                            <i class="bi bi-question-circle me-2"></i>
+                                            Confirmation Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-info w-100" data-bs-toggle="modal" data-bs-target="#formModal">
+                                            <i class="bi bi-form me-2"></i>
+                                            Form Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-secondary w-100" data-bs-toggle="modal" data-bs-target="#imageModal">
+                                            <i class="bi bi-image me-2"></i>
+                                            Image Modal
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Modals -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-magic me-2"></i>
+                                    Custom Styled Modals
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-gradient-primary w-100" onclick="showCustomModal()">
+                                            <i class="bi bi-palette me-2"></i>
+                                            Custom Styled
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-outline-dark w-100" onclick="showAnimatedModal()">
+                                            <i class="bi bi-play-circle me-2"></i>
+                                            Animated Modal
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" class="btn btn-outline-success w-100" onclick="showNotificationModal()">
+                                            <i class="bi bi-bell me-2"></i>
+                                            Notification Style
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Definitions -->
+    
+    <!-- Basic Modal -->
+    <div class="modal fade" id="basicModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-info-circle me-2 text-primary"></i>
+                        Basic Modal
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This is a basic modal dialog. You can put any content here including forms, images, or other components.</p>
+                    <div class="alert alert-info">
+                        <i class="bi bi-lightbulb me-2"></i>
+                        This is an example of content within a modal.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Operation Successful
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="success-icon mb-3">
+                        <i class="bi bi-check-circle-fill text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4>Success!</h4>
+                    <p>Your operation has been completed successfully.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                        <i class="bi bi-check me-2"></i>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danger Modal -->
+    <div class="modal fade" id="dangerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Warning
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="warning-icon mb-3">
+                        <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4>Are you sure?</h4>
+                    <p>This action cannot be undone. This will permanently delete your data.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger">
+                        <i class="bi bi-trash me-2"></i>
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Small Modal -->
+    <div class="modal fade" id="smallModal" tabindex="-1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Small Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    This is a small modal dialog.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Large Modal -->
+    <div class="modal fade" id="largeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Large Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Left Column</h6>
+                            <p>This is a large modal with more space for content. You can use columns and more complex layouts here.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Right Column</h6>
+                            <p>Perfect for forms, detailed information, or side-by-side content comparisons.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Extra Large Modal -->
+    <div class="modal fade" id="extraLargeModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Extra Large Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Card 1</h6>
+                                    <p class="card-text">Extra large modals can contain complex layouts with multiple cards and components.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Card 2</h6>
+                                    <p class="card-text">Perfect for dashboards, detailed forms, or data presentations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Card 3</h6>
+                                    <p class="card-text">Use the extra space wisely for better user experience.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div class="modal fade" id="fullscreenModal" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Fullscreen Modal</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <div class="text-center mb-4">
+                            <h1>Fullscreen Experience</h1>
+                            <p class="lead">This modal takes up the entire screen, perfect for immersive experiences.</p>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="bg-light p-5 rounded text-center">
+                                    <h3>Content Area</h3>
+                                    <p>You have the entire screen to work with. Great for editors, galleries, or complex forms.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x me-2"></i>
+                        Close
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="bi bi-check me-2"></i>
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                    <div class="confirm-icon mb-3">
+                        <i class="bi bi-question-circle-fill text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4>Are you sure?</h4>
+                    <p class="text-muted">Do you want to proceed with this action?</p>
+                    <div class="mt-4">
+                        <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">
+                            <i class="bi bi-x me-2"></i>
+                            Cancel
+                        </button>
+                        <button type="button" class="btn btn-warning">
+                            <i class="bi bi-check me-2"></i>
+                            Yes, Proceed
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Modal -->
+    <div class="modal fade" id="formModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-person-plus me-2"></i>
+                        Add New User
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Enter full name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="Enter email address">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select class="form-select">
+                                <option>Select role</option>
+                                <option>Administrator</option>
+                                <option>Manager</option>
+                                <option>User</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="sendWelcome">
+                                <label class="form-check-label" for="sendWelcome">
+                                    Send welcome email
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="bi bi-plus me-2"></i>
+                        Add User
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Image Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
+                        <div class="text-center">
+                            <i class="bi bi-image text-muted" style="font-size: 5rem;"></i>
+                            <p class="text-muted mt-3">Image placeholder</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Previous
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-right me-2"></i>
+                        Next
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        // Custom modal functions
+        function showCustomModal() {
+            const modalHtml = `
+                <div class="modal fade" id="customModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                            <div class="modal-body p-0">
+                                <div class="bg-gradient-primary text-white p-4 text-center" style="border-radius: 20px 20px 0 0;">
+                                    <i class="bi bi-stars" style="font-size: 3rem;"></i>
+                                    <h4 class="mt-2">Custom Styled Modal</h4>
+                                </div>
+                                <div class="p-4 text-center">
+                                    <p>This modal has custom styling with gradient backgrounds and rounded corners.</p>
+                                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                                        <i class="bi bi-check me-2"></i>
+                                        Got it!
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('customModal'));
+            modal.show();
+            document.getElementById('customModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+
+        function showAnimatedModal() {
+            const modalHtml = `
+                <div class="modal fade" id="animatedModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-body text-center p-5">
+                                <div class="spinner-border text-primary mb-3" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <h4>Loading...</h4>
+                                <p>This modal demonstrates loading animation.</p>
+                                <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('animatedModal'));
+            modal.show();
+            document.getElementById('animatedModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+
+        function showNotificationModal() {
+            const modalHtml = `
+                <div class="modal fade" id="notificationModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                        <div class="modal-content">
+                            <div class="modal-header bg-success text-white">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-bell-fill me-2"></i>
+                                    Notifications
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body p-0">
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item d-flex align-items-start">
+                                        <i class="bi bi-info-circle-fill text-info me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="mb-1">New update available</h6>
+                                            <p class="mb-1 small text-muted">Version 2.1.0 is now available for download.</p>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item d-flex align-items-start">
+                                        <i class="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="mb-1">Backup completed</h6>
+                                            <p class="mb-1 small text-muted">Your data has been successfully backed up.</p>
+                                            <small class="text-muted">5 hours ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="list-group-item d-flex align-items-start">
+                                        <i class="bi bi-exclamation-triangle-fill text-warning me-3 mt-1"></i>
+                                        <div>
+                                            <h6 class="mb-1">Storage almost full</h6>
+                                            <p class="mb-1 small text-muted">You're using 90% of your storage space.</p>
+                                            <small class="text-muted">1 day ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-success">Mark all as read</button>
+                                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            const modal = new bootstrap.Modal(document.getElementById('notificationModal'));
+            modal.show();
+            document.getElementById('notificationModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+    </script>
+</body>
+</html>

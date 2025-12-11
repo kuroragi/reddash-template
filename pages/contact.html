@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Contact & Support</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+    <style>
+        .contact-header {
+            background: linear-gradient(135deg, var(--bs-primary), #6f42c1);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .contact-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--bs-primary), #6f42c1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 24px;
+        }
+        .support-ticket {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        .support-ticket:hover {
+            transform: translateX(4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .support-ticket.urgent {
+            border-left-color: #dc3545;
+        }
+        .support-ticket.high {
+            border-left-color: #fd7e14;
+        }
+        .support-ticket.medium {
+            border-left-color: #ffc107;
+        }
+        .support-ticket.low {
+            border-left-color: #198754;
+        }
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .knowledge-base {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .kb-category {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .kb-category:hover {
+            background: #f8f9fa;
+        }
+        .kb-category:last-child {
+            border-bottom: none;
+        }
+        .kb-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--bs-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+        }
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 350px;
+            height: 400px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        .chat-header {
+            background: linear-gradient(45deg, var(--bs-primary), #6f42c1);
+            color: white;
+            padding: 16px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-body {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .chat-message {
+            margin-bottom: 12px;
+            display: flex;
+        }
+        .chat-message.user {
+            justify-content: flex-end;
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        .chat-bubble.bot {
+            background: #f1f3f4;
+            color: #333;
+        }
+        .chat-bubble.user {
+            background: var(--bs-primary);
+            color: white;
+        }
+        .chat-input {
+            border: none;
+            border-top: 1px solid #e9ecef;
+            padding: 16px;
+            border-radius: 0 0 16px 16px;
+        }
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--bs-primary), #6f42c1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+        .contact-form {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .office-map {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed #dee2e6;
+        }
+        .social-links {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bs-primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            background: #6f42c1;
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="d-flex align-items-center flex-grow-1">
+                    <h5 class="mb-0 me-3">
+                        <i class="bi bi-headset text-primary me-2"></i>
+                        Contact & Support
+                    </h5>
+                </div>
+                
+                <div class="navbar-nav">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contact Header -->
+        <div class="contact-header">
+            <div class="container">
+                <h1 class="display-4 fw-bold mb-4">Get in Touch</h1>
+                <p class="lead">We're here to help! Choose the best way to reach us.</p>
+            </div>
+        </div>
+
+        <!-- Contact Content -->
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Contact Options -->
+                <div class="row mb-5">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="contact-card text-center">
+                            <div class="contact-icon">
+                                <i class="bi bi-chat-dots"></i>
+                            </div>
+                            <h5 class="mb-3">Live Chat</h5>
+                            <p class="text-muted mb-4">Get instant help from our support team. Available 24/7 for urgent issues.</p>
+                            <button class="btn btn-primary" onclick="toggleChat()">
+                                <i class="bi bi-chat me-2"></i>
+                                Start Chat
+                            </button>
+                            <div class="mt-3">
+                                <small class="text-success">
+                                    <i class="bi bi-circle-fill me-1"></i>
+                                    Online now
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="contact-card text-center">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <h5 class="mb-3">Email Support</h5>
+                            <p class="text-muted mb-4">Send us a detailed message and we'll get back to you within 24 hours.</p>
+                            <a href="mailto:support@company.com" class="btn btn-outline-primary">
+                                <i class="bi bi-envelope me-2"></i>
+                                Send Email
+                            </a>
+                            <div class="mt-3">
+                                <small class="text-muted">support@company.com</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="contact-card text-center">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <h5 class="mb-3">Phone Support</h5>
+                            <p class="text-muted mb-4">Speak directly with our support team. Available Monday-Friday, 9 AM - 6 PM.</p>
+                            <a href="tel:+1234567890" class="btn btn-outline-primary">
+                                <i class="bi bi-telephone me-2"></i>
+                                Call Now
+                            </a>
+                            <div class="mt-3">
+                                <small class="text-muted">+1 (234) 567-890</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Contact Form -->
+                    <div class="col-lg-8 mb-4">
+                        <div class="contact-form">
+                            <h3 class="mb-4">Send us a Message</h3>
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Subject *</label>
+                                    <select class="form-select" required>
+                                        <option value="">Choose a subject</option>
+                                        <option value="technical">Technical Support</option>
+                                        <option value="billing">Billing Question</option>
+                                        <option value="feature">Feature Request</option>
+                                        <option value="bug">Bug Report</option>
+                                        <option value="general">General Inquiry</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Priority Level</label>
+                                    <select class="form-select">
+                                        <option value="low">Low</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="high">High</option>
+                                        <option value="urgent">Urgent</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Message *</label>
+                                    <textarea class="form-control" rows="6" placeholder="Please describe your issue or question in detail..." required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Attachment (optional)</label>
+                                    <input type="file" class="form-control" multiple>
+                                    <small class="text-muted">You can attach screenshots, logs, or other relevant files</small>
+                                </div>
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="newsletter" checked>
+                                    <label class="form-check-label" for="newsletter">
+                                        Subscribe to our newsletter for updates and tips
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-send me-2"></i>
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Support Information -->
+                    <div class="col-lg-4">
+                        <!-- Recent Support Tickets -->
+                        <div class="knowledge-base mb-4">
+                            <div class="p-3 bg-primary text-white">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-ticket-perforated me-2"></i>
+                                    Your Recent Tickets
+                                </h6>
+                            </div>
+                            <div class="p-3">
+                                <div class="support-ticket high">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="mb-0">#12345 - Login Issues</h6>
+                                        <span class="status-badge bg-warning text-dark">In Progress</span>
+                                    </div>
+                                    <p class="text-muted mb-2 small">Having trouble logging into my account...</p>
+                                    <small class="text-muted">Created 2 hours ago</small>
+                                </div>
+                                
+                                <div class="support-ticket medium">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="mb-0">#12344 - Feature Request</h6>
+                                        <span class="status-badge bg-info text-white">Under Review</span>
+                                    </div>
+                                    <p class="text-muted mb-2 small">Would like to request a new dashboard feature...</p>
+                                    <small class="text-muted">Created yesterday</small>
+                                </div>
+                                
+                                <div class="support-ticket low">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="mb-0">#12343 - General Question</h6>
+                                        <span class="status-badge bg-success text-white">Resolved</span>
+                                    </div>
+                                    <p class="text-muted mb-2 small">How do I export my data...</p>
+                                    <small class="text-muted">Resolved 3 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Knowledge Base -->
+                        <div class="knowledge-base mb-4">
+                            <div class="p-3 bg-primary text-white">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-book me-2"></i>
+                                    Knowledge Base
+                                </h6>
+                            </div>
+                            <div class="kb-category">
+                                <div class="d-flex align-items-center">
+                                    <div class="kb-icon">
+                                        <i class="bi bi-question-circle"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Getting Started</h6>
+                                        <small class="text-muted">15 articles</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kb-category">
+                                <div class="d-flex align-items-center">
+                                    <div class="kb-icon">
+                                        <i class="bi bi-gear"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Account Settings</h6>
+                                        <small class="text-muted">12 articles</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kb-category">
+                                <div class="d-flex align-items-center">
+                                    <div class="kb-icon">
+                                        <i class="bi bi-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Billing & Payments</h6>
+                                        <small class="text-muted">8 articles</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="kb-category">
+                                <div class="d-flex align-items-center">
+                                    <div class="kb-icon">
+                                        <i class="bi bi-shield-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">Security & Privacy</h6>
+                                        <small class="text-muted">10 articles</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Office Location -->
+                        <div class="contact-form">
+                            <h6 class="mb-3">
+                                <i class="bi bi-geo-alt text-primary me-2"></i>
+                                Our Office
+                            </h6>
+                            <div class="office-map">
+                                <i class="bi bi-building display-4 text-muted mb-3"></i>
+                                <p class="mb-2"><strong>Tech Company HQ</strong></p>
+                                <p class="text-muted small mb-1">123 Business Street</p>
+                                <p class="text-muted small mb-1">City Center, State 12345</p>
+                                <p class="text-muted small">United States</p>
+                            </div>
+                            
+                            <div class="social-links">
+                                <a href="#" class="social-link">
+                                    <i class="bi bi-facebook"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="bi bi-twitter"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="bi bi-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="bi bi-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="bi bi-chat-dots" id="chatIcon"></i>
+    </button>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div>
+                <h6 class="mb-0">Live Support</h6>
+                <small>We're here to help!</small>
+            </div>
+            <button class="btn btn-sm text-white" onclick="toggleChat()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message">
+                <div class="chat-bubble bot">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Type your message..." id="chatInput">
+                <button class="btn btn-primary" onclick="sendMessage()">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        function toggleChat() {
+            const chatWidget = document.getElementById('chatWidget');
+            const chatToggle = document.querySelector('.chat-toggle');
+            const chatIcon = document.getElementById('chatIcon');
+            
+            if (chatWidget.style.display === 'flex') {
+                chatWidget.style.display = 'none';
+                chatToggle.style.display = 'flex';
+                chatIcon.className = 'bi bi-chat-dots';
+            } else {
+                chatWidget.style.display = 'flex';
+                chatToggle.style.display = 'none';
+                chatIcon.className = 'bi bi-x-lg';
+            }
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const chatBody = document.getElementById('chatBody');
+            const message = input.value.trim();
+            
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'chat-message user';
+                userMessage.innerHTML = `<div class="chat-bubble user">${message}</div>`;
+                chatBody.appendChild(userMessage);
+                
+                // Clear input
+                input.value = '';
+                
+                // Simulate bot response
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'chat-message';
+                    botMessage.innerHTML = `<div class="chat-bubble bot">Thanks for your message! Our team will respond shortly.</div>`;
+                    chatBody.appendChild(botMessage);
+                    
+                    // Scroll to bottom
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1000);
+                
+                // Scroll to bottom
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+        }
+        
+        // Handle Enter key in chat input
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        
+        // Handle form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            showNotification('Your message has been sent! We\'ll get back to you soon.', 'success');
+            
+            // Reset form
+            this.reset();
+        });
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

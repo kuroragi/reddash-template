@@ -1,0 +1,48 @@
+{
+  "name": "reddash-template",
+  "version": "1.0.0",
+  "description": "Free Bootstrap 5 Dashboard Template with Red Theme",
+  "keywords": [
+    "bootstrap",
+    "dashboard",
+    "admin",
+    "template",
+    "responsive",
+    "free",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "homepage": "https://reddash.dev",
+  "bugs": {
+    "url": "https://github.com/yourusername/reddash-template/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "RedDash Team",
+    "email": "hello@reddash.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/reddash-template.git"
+  },
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "serve": "php -S localhost:8000",
+    "build": "echo 'No build process needed for static template'",
+    "lint": "echo 'Add your linting commands here'"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "files": [
+    "index.html",
+    "demo.html",
+    "assets/",
+    "pages/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=12.0.0"
+  }
+}

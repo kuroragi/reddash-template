@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Bootstrap Dashboard Template - RedDash</title>
+    <meta name="description" content="Template dashboard Bootstrap gratis dengan desain modern, tema merah, dan 22+ halaman lengkap">
+    <meta name="keywords" content="bootstrap dashboard, free template, admin panel, responsive dashboard">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #dc3545;
+            --primary-dark: #b91c1c;
+            --primary-light: #fecaca;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .feature-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .demo-iframe {
+            border: 3px solid #dee2e6;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stats-section {
+            background: #f8f9fa;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+        
+        .page-preview {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-preview img {
+            transition: transform 0.3s ease;
+        }
+        
+        .page-preview:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="bi bi-speedometer2 me-2"></i>RedDash
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#demo">Demo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pages">Pages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#download">Download</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary text-white ms-2" href="https://github.com/yourusername/reddash-template" target="_blank">
+                            <i class="bi bi-github me-1"></i>GitHub
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">RedDash - Free Bootstrap Dashboard</h1>
+                    <p class="lead mb-4">Template dashboard modern dengan tema merah yang elegan, 22+ halaman lengkap, dan responsif untuk semua kebutuhan admin panel Anda.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#demo" class="btn btn-light btn-lg">
+                            <i class="bi bi-eye me-2"></i>Live Demo
+                        </a>
+                        <a href="#download" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-download me-2"></i>Download Gratis
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="row mt-5">
+                        <div class="col-4">
+                            <div class="text-center">
+                                <h3 class="fw-bold">22+</h3>
+                                <small>Halaman</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-center">
+                                <h3 class="fw-bold">100%</h3>
+                                <small>Gratis</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-center">
+                                <h3 class="fw-bold">Bootstrap 5</h3>
+                                <small>Framework</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <img src="assets/images/dashboard-preview.png" class="img-fluid rounded shadow-lg" alt="Dashboard Preview">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Live Demo</h2>
+                <p class="text-muted">Coba langsung template dashboard ini sebelum download</p>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="demo-iframe mx-auto" style="max-width: 1200px;">
+                        <iframe src="index.html" width="100%" height="600" frameborder="0"></iframe>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="index.html" class="btn btn-primary" target="_blank">
+                            <i class="bi bi-arrows-fullscreen me-2"></i>Buka Full Screen
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Fitur Unggulan</h2>
+                <p class="text-muted">Template dashboard lengkap dengan berbagai fitur modern</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="bi bi-phone" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5>Responsif</h5>
+                        <p class="text-muted">Tampil sempurna di semua perangkat, dari desktop hingga mobile</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="bi bi-palette" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5>Multi Theme</h5>
+                        <p class="text-muted">4 pilihan tema warna: Red, Blue, Green, dan Purple</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="bi bi-graph-up" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5>Charts Integration</h5>
+                        <p class="text-muted">Terintegrasi dengan ApexCharts untuk visualisasi data</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="bi bi-layout-sidebar" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5>Sidebar Collapsible</h5>
+                        <p class="text-muted">Sidebar yang dapat disembunyikan untuk mengoptimalkan ruang</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="bi bi-code-slash" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5>Clean Code</h5>
+                        <p class="text-muted">Kode yang bersih, terstruktur, dan mudah dikustomisasi</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="bi bi-bootstrap" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5>Bootstrap 5</h5>
+                        <p class="text-muted">Dibangun dengan Bootstrap 5 terbaru dan Bootstrap Icons</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pages Section -->
+    <section id="pages" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">22+ Halaman Template</h2>
+                <p class="text-muted">Koleksi lengkap halaman untuk kebutuhan admin dashboard Anda</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="page-preview">
+                        <a href="index.html" target="_blank" class="text-decoration-none">
+                            <img src="assets/images/pages/dashboard.jpg" class="img-fluid w-100" alt="Dashboard">
+                            <div class="p-3 bg-white">
+                                <h6 class="mb-1">Dashboard</h6>
+                                <small class="text-muted">Main dashboard with charts</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="page-preview">
+                        <a href="pages/forms.html" target="_blank" class="text-decoration-none">
+                            <img src="assets/images/pages/forms.jpg" class="img-fluid w-100" alt="Forms">
+                            <div class="p-3 bg-white">
+                                <h6 class="mb-1">Forms</h6>
+                                <small class="text-muted">Various form components</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="page-preview">
+                        <a href="pages/tables.html" target="_blank" class="text-decoration-none">
+                            <img src="assets/images/pages/tables.jpg" class="img-fluid w-100" alt="Tables">
+                            <div class="p-3 bg-white">
+                                <h6 class="mb-1">Tables</h6>
+                                <small class="text-muted">Data tables with sorting</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="page-preview">
+                        <a href="pages/charts.html" target="_blank" class="text-decoration-none">
+                            <img src="assets/images/pages/charts.jpg" class="img-fluid w-100" alt="Charts">
+                            <div class="p-3 bg-white">
+                                <h6 class="mb-1">Charts</h6>
+                                <small class="text-muted">Beautiful data visualization</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!-- Add more pages here -->
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="pages/pages.html" class="btn btn-primary btn-lg" target="_blank">
+                    <i class="bi bi-collection me-2"></i>Lihat Semua Halaman
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-5 stats-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Download Gratis</h2>
+                <p class="text-muted">Template ini sepenuhnya gratis untuk digunakan dalam proyek personal maupun komersial</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card p-4">
+                        <div class="text-center mb-4">
+                            <h4>RedDash Bootstrap Template</h4>
+                            <p class="text-muted">Versi terbaru dengan semua fitur lengkap</p>
+                        </div>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a href="#" class="btn btn-primary btn-lg" onclick="downloadTemplate()">
+                                <i class="bi bi-download me-2"></i>Download ZIP
+                            </a>
+                            <a href="https://github.com/yourusername/reddash-template" class="btn btn-outline-primary btn-lg" target="_blank">
+                                <i class="bi bi-github me-2"></i>Fork on GitHub
+                            </a>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                                <small class="d-block">MIT License</small>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                                <small class="d-block">Free Updates</small>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                                <small class="d-block">Documentation</small>
+                            </div>
+                            <div class="col-md-3">
+                                <i class="bi bi-check-circle text-success"></i>
+                                <small class="d-block">Community Support</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>RedDash Template</h5>
+                    <p class="text-muted">Template dashboard Bootstrap gratis untuk komunitas developer Indonesia.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">&copy; 2024 RedDash Template. Made with ❤️ for developers.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function downloadTemplate() {
+            // Create a simple download simulation
+            const link = document.createElement('a');
+            link.href = '#'; // Replace with actual download link
+            link.download = 'reddash-template.zip';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Show success message
+            alert('Download akan dimulai sebentar lagi. Terima kasih sudah menggunakan RedDash Template!');
+        }
+    </script>
+</body>
+</html>

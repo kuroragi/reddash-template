@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Calendar</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+    <style>
+        .calendar-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .calendar-header {
+            background: linear-gradient(135deg, var(--bs-primary), #6f42c1);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e9ecef;
+        }
+        .calendar-day {
+            background: white;
+            min-height: 100px;
+            padding: 8px;
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .calendar-day:hover {
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+        .calendar-day.today {
+            background: #e3f2fd;
+            border-left: 4px solid var(--bs-primary);
+        }
+        .calendar-day.other-month {
+            color: #adb5bd;
+            background: #f8f9fa;
+        }
+        .calendar-day-number {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .event-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 1px;
+        }
+        .event-item {
+            font-size: 0.7rem;
+            padding: 2px 4px;
+            border-radius: 3px;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+        .event-work { background: #e3f2fd; color: #1976d2; }
+        .event-personal { background: #e8f5e8; color: #388e3c; }
+        .event-meeting { background: #fff3e0; color: #f57c00; }
+        .event-reminder { background: #fce4ec; color: #c2185b; }
+        
+        .sidebar-calendar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .upcoming-events {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .event-card {
+            border-left: 4px solid var(--bs-primary);
+            transition: all 0.3s ease;
+        }
+        .event-card:hover {
+            transform: translateX(2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .mini-calendar {
+            font-size: 0.8rem;
+        }
+        .mini-calendar .calendar-grid {
+            gap: 0;
+        }
+        .mini-calendar .calendar-day {
+            min-height: 30px;
+            padding: 4px;
+            text-align: center;
+        }
+        .time-slot {
+            border-bottom: 1px solid #e9ecef;
+            padding: 10px;
+            min-height: 60px;
+        }
+        .time-slot:hover {
+            background: #f8f9fa;
+        }
+        .schedule-event {
+            background: linear-gradient(45deg, var(--bs-primary), #6f42c1);
+            color: white;
+            border-radius: 6px;
+            padding: 4px 8px;
+            margin: 2px 0;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="d-flex align-items-center flex-grow-1">
+                    <h5 class="mb-0 me-3">
+                        <i class="bi bi-calendar-event text-primary me-2"></i>
+                        Calendar
+                    </h5>
+                    
+                    <div class="btn-group me-3" role="group">
+                        <button type="button" class="btn btn-outline-primary active" onclick="switchView('month')">Month</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="switchView('week')">Week</button>
+                        <button type="button" class="btn btn-outline-primary" onclick="switchView('day')">Day</button>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#eventModal">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Add Event
+                    </button>
+                    
+                    <div class="navbar-nav">
+                        <div class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                                <div class="avatar me-2">
+                                    <i class="bi bi-person-circle fs-4"></i>
+                                </div>
+                                <span>Admin User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Calendar Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <div class="row">
+                    <!-- Main Calendar -->
+                    <div class="col-lg-9 mb-4">
+                        <div id="monthView" class="calendar-view">
+                            <div class="calendar-container">
+                                <div class="calendar-header p-3 d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <button class="btn btn-outline-light me-3" onclick="previousMonth()">
+                                            <i class="bi bi-chevron-left"></i>
+                                        </button>
+                                        <h4 class="mb-0" id="currentMonth">December 2024</h4>
+                                        <button class="btn btn-outline-light ms-3" onclick="nextMonth()">
+                                            <i class="bi bi-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-outline-light" onclick="goToToday()">Today</button>
+                                </div>
+                                
+                                <div class="p-3">
+                                    <!-- Days of Week Header -->
+                                    <div class="calendar-grid mb-2">
+                                        <div class="text-center fw-bold py-2 text-muted">Sun</div>
+                                        <div class="text-center fw-bold py-2 text-muted">Mon</div>
+                                        <div class="text-center fw-bold py-2 text-muted">Tue</div>
+                                        <div class="text-center fw-bold py-2 text-muted">Wed</div>
+                                        <div class="text-center fw-bold py-2 text-muted">Thu</div>
+                                        <div class="text-center fw-bold py-2 text-muted">Fri</div>
+                                        <div class="text-center fw-bold py-2 text-muted">Sat</div>
+                                    </div>
+                                    
+                                    <!-- Calendar Days -->
+                                    <div class="calendar-grid" id="calendarDays">
+                                        <!-- Days will be generated by JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Week View -->
+                        <div id="weekView" class="calendar-view d-none">
+                            <div class="calendar-container">
+                                <div class="calendar-header p-3 d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <button class="btn btn-outline-light me-3" onclick="previousWeek()">
+                                            <i class="bi bi-chevron-left"></i>
+                                        </button>
+                                        <h4 class="mb-0" id="currentWeek">Dec 8 - Dec 14, 2024</h4>
+                                        <button class="btn btn-outline-light ms-3" onclick="nextWeek()">
+                                            <i class="bi bi-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <button class="btn btn-outline-light" onclick="goToToday()">Today</button>
+                                </div>
+                                
+                                <div class="p-3">
+                                    <div class="row">
+                                        <div class="col-1">
+                                            <div class="time-slot"></div>
+                                            <div class="time-slot text-center text-muted small">9 AM</div>
+                                            <div class="time-slot text-center text-muted small">10 AM</div>
+                                            <div class="time-slot text-center text-muted small">11 AM</div>
+                                            <div class="time-slot text-center text-muted small">12 PM</div>
+                                            <div class="time-slot text-center text-muted small">1 PM</div>
+                                            <div class="time-slot text-center text-muted small">2 PM</div>
+                                            <div class="time-slot text-center text-muted small">3 PM</div>
+                                            <div class="time-slot text-center text-muted small">4 PM</div>
+                                            <div class="time-slot text-center text-muted small">5 PM</div>
+                                        </div>
+                                        <div class="col-11">
+                                            <div class="row">
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Mon</div>
+                                                    <div class="text-muted">9</div>
+                                                </div>
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Tue</div>
+                                                    <div class="text-muted">10</div>
+                                                </div>
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Wed</div>
+                                                    <div class="text-primary">11</div>
+                                                </div>
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Thu</div>
+                                                    <div class="text-muted">12</div>
+                                                </div>
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Fri</div>
+                                                    <div class="text-muted">13</div>
+                                                </div>
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Sat</div>
+                                                    <div class="text-muted">14</div>
+                                                </div>
+                                                <div class="col text-center fw-bold py-2 border-bottom">
+                                                    <div>Sun</div>
+                                                    <div class="text-muted">15</div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot">
+                                                        <div class="schedule-event">Team Meeting</div>
+                                                    </div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot">
+                                                        <div class="schedule-event">Lunch Break</div>
+                                                    </div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot">
+                                                        <div class="schedule-event">Client Call</div>
+                                                    </div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot">
+                                                        <div class="schedule-event">Project Review</div>
+                                                    </div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot">
+                                                        <div class="schedule-event">Stand-up</div>
+                                                    </div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                    <div class="time-slot"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar -->
+                    <div class="col-lg-3">
+                        <!-- Mini Calendar -->
+                        <div class="sidebar-calendar mb-4">
+                            <div class="p-3">
+                                <h6 class="mb-3">
+                                    <i class="bi bi-calendar2-week text-primary me-2"></i>
+                                    Quick Calendar
+                                </h6>
+                                <div class="mini-calendar">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <button class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-chevron-left"></i>
+                                        </button>
+                                        <small class="fw-bold">December 2024</small>
+                                        <button class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <div class="calendar-grid">
+                                        <div class="text-center small text-muted py-1">S</div>
+                                        <div class="text-center small text-muted py-1">M</div>
+                                        <div class="text-center small text-muted py-1">T</div>
+                                        <div class="text-center small text-muted py-1">W</div>
+                                        <div class="text-center small text-muted py-1">T</div>
+                                        <div class="text-center small text-muted py-1">F</div>
+                                        <div class="text-center small text-muted py-1">S</div>
+                                        
+                                        <div class="calendar-day other-month">1</div>
+                                        <div class="calendar-day">2</div>
+                                        <div class="calendar-day">3</div>
+                                        <div class="calendar-day">4</div>
+                                        <div class="calendar-day">5</div>
+                                        <div class="calendar-day">6</div>
+                                        <div class="calendar-day">7</div>
+                                        <div class="calendar-day">8</div>
+                                        <div class="calendar-day">9</div>
+                                        <div class="calendar-day">10</div>
+                                        <div class="calendar-day today">11</div>
+                                        <div class="calendar-day">12</div>
+                                        <div class="calendar-day">13</div>
+                                        <div class="calendar-day">14</div>
+                                        <div class="calendar-day">15</div>
+                                        <div class="calendar-day">16</div>
+                                        <div class="calendar-day">17</div>
+                                        <div class="calendar-day">18</div>
+                                        <div class="calendar-day">19</div>
+                                        <div class="calendar-day">20</div>
+                                        <div class="calendar-day">21</div>
+                                        <div class="calendar-day">22</div>
+                                        <div class="calendar-day">23</div>
+                                        <div class="calendar-day">24</div>
+                                        <div class="calendar-day">25</div>
+                                        <div class="calendar-day">26</div>
+                                        <div class="calendar-day">27</div>
+                                        <div class="calendar-day">28</div>
+                                        <div class="calendar-day">29</div>
+                                        <div class="calendar-day">30</div>
+                                        <div class="calendar-day">31</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Upcoming Events -->
+                        <div class="sidebar-calendar mb-4">
+                            <div class="p-3">
+                                <h6 class="mb-3">
+                                    <i class="bi bi-clock text-primary me-2"></i>
+                                    Upcoming Events
+                                </h6>
+                                <div class="upcoming-events">
+                                    <div class="event-card p-2 mb-2 bg-light rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fs-6">Team Meeting</h6>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-calendar me-1"></i>
+                                                    Today, 10:00 AM
+                                                </small>
+                                            </div>
+                                            <span class="event-dot bg-primary"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="event-card p-2 mb-2 bg-light rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fs-6">Client Presentation</h6>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-calendar me-1"></i>
+                                                    Tomorrow, 2:00 PM
+                                                </small>
+                                            </div>
+                                            <span class="event-dot bg-warning"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="event-card p-2 mb-2 bg-light rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fs-6">Project Deadline</h6>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-calendar me-1"></i>
+                                                    Dec 15, 11:59 PM
+                                                </small>
+                                            </div>
+                                            <span class="event-dot bg-danger"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="event-card p-2 mb-2 bg-light rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fs-6">Coffee with Sarah</h6>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-calendar me-1"></i>
+                                                    Dec 16, 3:00 PM
+                                                </small>
+                                            </div>
+                                            <span class="event-dot bg-success"></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="event-card p-2 mb-2 bg-light rounded">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1 fs-6">Weekly Review</h6>
+                                                <small class="text-muted">
+                                                    <i class="bi bi-calendar me-1"></i>
+                                                    Dec 20, 4:00 PM
+                                                </small>
+                                            </div>
+                                            <span class="event-dot bg-info"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Event Categories -->
+                        <div class="sidebar-calendar">
+                            <div class="p-3">
+                                <h6 class="mb-3">
+                                    <i class="bi bi-tags text-primary me-2"></i>
+                                    Categories
+                                </h6>
+                                <div class="list-group list-group-flush">
+                                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                        <div>
+                                            <span class="event-dot bg-primary me-2"></span>
+                                            Work
+                                        </div>
+                                        <span class="badge bg-primary rounded-pill">8</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                        <div>
+                                            <span class="event-dot bg-success me-2"></span>
+                                            Personal
+                                        </div>
+                                        <span class="badge bg-success rounded-pill">3</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                        <div>
+                                            <span class="event-dot bg-warning me-2"></span>
+                                            Meetings
+                                        </div>
+                                        <span class="badge bg-warning rounded-pill">5</span>
+                                    </div>
+                                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                        <div>
+                                            <span class="event-dot bg-danger me-2"></span>
+                                            Deadlines
+                                        </div>
+                                        <span class="badge bg-danger rounded-pill">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal fade" id="eventModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Add New Event
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Event Title</label>
+                            <input type="text" class="form-control" placeholder="Enter event title">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Start Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">End Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select">
+                                <option>Work</option>
+                                <option>Personal</option>
+                                <option>Meeting</option>
+                                <option>Deadline</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Event description (optional)"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="allDay">
+                                <label class="form-check-label" for="allDay">
+                                    All Day Event
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="reminder">
+                                <label class="form-check-label" for="reminder">
+                                    Set Reminder
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Event</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        let currentDate = new Date();
+        let currentView = 'month';
+        
+        function switchView(view) {
+            currentView = view;
+            
+            // Update button states
+            document.querySelectorAll('.btn-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Hide all views
+            document.querySelectorAll('.calendar-view').forEach(view => {
+                view.classList.add('d-none');
+            });
+            
+            // Show selected view
+            document.getElementById(view + 'View').classList.remove('d-none');
+        }
+        
+        function previousMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar();
+        }
+        
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar();
+        }
+        
+        function previousWeek() {
+            currentDate.setDate(currentDate.getDate() - 7);
+            updateWeekView();
+        }
+        
+        function nextWeek() {
+            currentDate.setDate(currentDate.getDate() + 7);
+            updateWeekView();
+        }
+        
+        function goToToday() {
+            currentDate = new Date();
+            if (currentView === 'month') {
+                generateCalendar();
+            } else if (currentView === 'week') {
+                updateWeekView();
+            }
+        }
+        
+        function generateCalendar() {
+            const monthNames = [
+                "January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"
+            ];
+            
+            document.getElementById('currentMonth').textContent = 
+                monthNames[currentDate.getMonth()] + ' ' + currentDate.getFullYear();
+            
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+            const lastDay = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+            const startDate = new Date(firstDay);
+            startDate.setDate(startDate.getDate() - firstDay.getDay());
+            
+            const calendarDays = document.getElementById('calendarDays');
+            calendarDays.innerHTML = '';
+            
+            const events = {
+                '2024-12-11': ['Team Meeting', 'Project Review'],
+                '2024-12-15': ['Client Presentation'],
+                '2024-12-20': ['Weekly Review'],
+                '2024-12-25': ['Christmas Holiday']
+            };
+            
+            for (let i = 0; i < 42; i++) {
+                const date = new Date(startDate);
+                date.setDate(startDate.getDate() + i);
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                
+                if (date.getMonth() !== currentDate.getMonth()) {
+                    dayElement.classList.add('other-month');
+                }
+                
+                const today = new Date();
+                if (date.toDateString() === today.toDateString()) {
+                    dayElement.classList.add('today');
+                }
+                
+                const dateStr = date.toISOString().split('T')[0];
+                const dayEvents = events[dateStr] || [];
+                
+                dayElement.innerHTML = `
+                    <div class="calendar-day-number">${date.getDate()}</div>
+                    ${dayEvents.map(event => 
+                        `<div class="event-item event-work">${event}</div>`
+                    ).join('')}
+                `;
+                
+                dayElement.onclick = () => selectDate(date);
+                calendarDays.appendChild(dayElement);
+            }
+        }
+        
+        function updateWeekView() {
+            // Update week header
+            const startOfWeek = new Date(currentDate);
+            startOfWeek.setDate(currentDate.getDate() - currentDate.getDay() + 1);
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            
+            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            
+            document.getElementById('currentWeek').textContent = 
+                `${monthNames[startOfWeek.getMonth()]} ${startOfWeek.getDate()} - ${monthNames[endOfWeek.getMonth()]} ${endOfWeek.getDate()}, ${startOfWeek.getFullYear()}`;
+        }
+        
+        function selectDate(date) {
+            console.log('Selected date:', date);
+            // You can add functionality to show events for the selected date
+        }
+        
+        // Initialize calendar
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCalendar();
+            updateWeekView();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Email Inbox</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+    <style>
+        .email-item {
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .email-item:hover {
+            background-color: #f8f9fa;
+        }
+        .email-item.unread {
+            background-color: #fff9e6;
+            border-left: 4px solid var(--bs-warning);
+        }
+        .email-item.selected {
+            background-color: #e3f2fd;
+            border-left: 4px solid var(--bs-primary);
+        }
+        .email-content {
+            display: none;
+        }
+        .email-content.show {
+            display: block;
+        }
+        .compose-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .sidebar-filters {
+            border-right: 1px solid #e9ecef;
+        }
+        .priority-high { color: #dc3545; }
+        .priority-medium { color: #fd7e14; }
+        .priority-low { color: #198754; }
+        .attachment-badge {
+            background: linear-gradient(45deg, #007bff, #6f42c1);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="d-flex align-items-center flex-grow-1">
+                    <h5 class="mb-0 me-3">
+                        <i class="bi bi-envelope-fill text-primary me-2"></i>
+                        Email Inbox
+                    </h5>
+                    
+                    <div class="input-group" style="max-width: 400px;">
+                        <span class="input-group-text">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search emails...">
+                    </div>
+                </div>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Email Content -->
+        <div class="content-wrapper p-0">
+            <div class="row g-0 h-100">
+                <!-- Email Filters Sidebar -->
+                <div class="col-md-3 sidebar-filters bg-light">
+                    <div class="p-3">
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action active d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-inbox me-2"></i>
+                                    Inbox
+                                </div>
+                                <span class="badge bg-primary rounded-pill">12</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-star me-2"></i>
+                                    Starred
+                                </div>
+                                <span class="badge bg-warning rounded-pill">3</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-send me-2"></i>
+                                Sent Mail
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-file-earmark-text me-2"></i>
+                                    Drafts
+                                </div>
+                                <span class="badge bg-secondary rounded-pill">5</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    Spam
+                                </div>
+                                <span class="badge bg-danger rounded-pill">2</span>
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="bi bi-trash me-2"></i>
+                                Trash
+                            </a>
+                        </div>
+
+                        <hr>
+
+                        <!-- Labels -->
+                        <h6 class="text-muted mb-2">Labels</h6>
+                        <div class="list-group list-group-flush">
+                            <a href="#" class="list-group-item list-group-item-action py-2">
+                                <span class="badge bg-success me-2">●</span>
+                                Work
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action py-2">
+                                <span class="badge bg-info me-2">●</span>
+                                Personal
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action py-2">
+                                <span class="badge bg-warning me-2">●</span>
+                                Important
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email List -->
+                <div class="col-md-9">
+                    <div class="row g-0 h-100">
+                        <div class="col-lg-6 border-end">
+                            <!-- Email Toolbar -->
+                            <div class="d-flex align-items-center justify-content-between p-3 border-bottom">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="selectAll">
+                                    </div>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Archive">
+                                        <i class="bi bi-archive"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Mark as spam">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                    </button>
+                                </div>
+                                <button class="btn btn-sm btn-outline-primary" onclick="refreshEmails()">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                </button>
+                            </div>
+
+                            <!-- Email List -->
+                            <div id="emailList" class="email-list">
+                                <!-- Email Item 1 -->
+                                <div class="email-item unread p-3" onclick="selectEmail(this, 1)">
+                                    <div class="d-flex align-items-start">
+                                        <div class="form-check me-2">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <strong class="text-dark">John Doe</strong>
+                                                    <i class="bi bi-paperclip ms-2 text-muted"></i>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">2 min ago</small>
+                                                    <div>
+                                                        <i class="bi bi-star priority-high" title="High Priority"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mb-1">Project Update - Q4 Reports</h6>
+                                            <p class="mb-0 text-muted small">Hi team, I've completed the quarterly analysis and attached the final reports...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Item 2 -->
+                                <div class="email-item p-3" onclick="selectEmail(this, 2)">
+                                    <div class="d-flex align-items-start">
+                                        <div class="form-check me-2">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <span class="text-dark">Sarah Wilson</span>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">1 hour ago</small>
+                                                    <div>
+                                                        <i class="bi bi-star priority-medium" title="Medium Priority"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mb-1">Meeting Schedule Change</h6>
+                                            <p class="mb-0 text-muted small">The client meeting has been moved to Friday 2 PM. Please update your calendars...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Item 3 -->
+                                <div class="email-item unread p-3" onclick="selectEmail(this, 3)">
+                                    <div class="d-flex align-items-start">
+                                        <div class="form-check me-2">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <strong class="text-dark">Marketing Team</strong>
+                                                    <span class="attachment-badge ms-2">3</span>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">3 hours ago</small>
+                                                    <div>
+                                                        <i class="bi bi-star priority-high" title="High Priority"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mb-1">Campaign Performance Report</h6>
+                                            <p class="mb-0 text-muted small">Monthly analytics and ROI breakdown for all active campaigns...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Item 4 -->
+                                <div class="email-item p-3" onclick="selectEmail(this, 4)">
+                                    <div class="d-flex align-items-start">
+                                        <div class="form-check me-2">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <span class="text-dark">HR Department</span>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">Yesterday</small>
+                                                    <div>
+                                                        <i class="bi bi-star priority-low" title="Low Priority"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mb-1">Policy Update Notification</h6>
+                                            <p class="mb-0 text-muted small">Please review the updated remote work policy effective next month...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Email Item 5 -->
+                                <div class="email-item p-3" onclick="selectEmail(this, 5)">
+                                    <div class="d-flex align-items-start">
+                                        <div class="form-check me-2">
+                                            <input class="form-check-input" type="checkbox">
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <span class="text-dark">Tech Support</span>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">Dec 10</small>
+                                                    <div>
+                                                        <i class="bi bi-star priority-medium" title="Medium Priority"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mb-1">System Maintenance Schedule</h6>
+                                            <p class="mb-0 text-muted small">Scheduled downtime for server upgrades this weekend...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Content Viewer -->
+                        <div class="col-lg-6 d-none d-lg-block">
+                            <div id="emailContent" class="email-content p-4">
+                                <div class="text-center py-5">
+                                    <i class="bi bi-envelope display-1 text-muted"></i>
+                                    <p class="text-muted mt-3">Select an email to view its content</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Email Content Templates -->
+                            <div id="email1Content" class="email-content p-4">
+                                <div class="d-flex justify-content-between align-items-start mb-4">
+                                    <div>
+                                        <h4>Project Update - Q4 Reports</h4>
+                                        <p class="text-muted mb-0">From: <strong>John Doe</strong> &lt;john.doe@company.com&gt;</p>
+                                        <p class="text-muted mb-0">To: <strong>Project Team</strong></p>
+                                        <small class="text-muted">Received: Today at 10:45 AM</small>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-reply me-2"></i>Reply</a></li>
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-reply-all me-2"></i>Reply All</a></li>
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-right me-2"></i>Forward</a></li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item" href="#"><i class="bi bi-archive me-2"></i>Archive</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="email-body">
+                                    <p>Hi Team,</p>
+                                    <p>I hope this email finds you well. I'm pleased to inform you that I've completed the quarterly analysis for Q4, and the results look very promising.</p>
+                                    
+                                    <p><strong>Key Highlights:</strong></p>
+                                    <ul>
+                                        <li>Revenue increased by 15% compared to Q3</li>
+                                        <li>Customer satisfaction rating improved to 4.8/5</li>
+                                        <li>Project delivery time reduced by 20%</li>
+                                    </ul>
+                                    
+                                    <p>Please find the detailed reports attached to this email. I've included both the executive summary and the comprehensive analysis documents.</p>
+                                    
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-info-circle me-2"></i>
+                                        <strong>Action Required:</strong> Please review the reports and prepare your feedback for the team meeting scheduled for Thursday.
+                                    </div>
+                                    
+                                    <p>If you have any questions or need clarification on any of the data points, please don't hesitate to reach out.</p>
+                                    
+                                    <p>Best regards,<br>John Doe<br>Project Manager</p>
+                                </div>
+                                
+                                <hr>
+                                
+                                <!-- Attachments -->
+                                <div class="attachments">
+                                    <h6><i class="bi bi-paperclip me-2"></i>Attachments</h6>
+                                    <div class="list-group">
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="bi bi-file-earmark-pdf text-danger me-2"></i>
+                                                Q4_Executive_Summary.pdf
+                                                <small class="text-muted">(2.3 MB)</small>
+                                            </div>
+                                            <button class="btn btn-sm btn-outline-primary">Download</button>
+                                        </div>
+                                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <i class="bi bi-file-earmark-excel text-success me-2"></i>
+                                                Detailed_Analysis.xlsx
+                                                <small class="text-muted">(5.1 MB)</small>
+                                            </div>
+                                            <button class="btn btn-sm btn-outline-primary">Download</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Reply Section -->
+                                <div class="mt-4">
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-primary">
+                                            <i class="bi bi-reply me-1"></i>
+                                            Reply
+                                        </button>
+                                        <button class="btn btn-outline-secondary">
+                                            <i class="bi bi-reply-all me-1"></i>
+                                            Reply All
+                                        </button>
+                                        <button class="btn btn-outline-secondary">
+                                            <i class="bi bi-arrow-right me-1"></i>
+                                            Forward
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compose Button -->
+    <button class="btn btn-primary btn-lg rounded-circle compose-btn" data-bs-toggle="modal" data-bs-target="#composeModal">
+        <i class="bi bi-pencil-square"></i>
+    </button>
+
+    <!-- Compose Modal -->
+    <div class="modal fade" id="composeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Compose Email
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">To</label>
+                            <input type="email" class="form-control" placeholder="recipient@example.com">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">CC</label>
+                                <input type="email" class="form-control" placeholder="cc@example.com">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">BCC</label>
+                                <input type="email" class="form-control" placeholder="bcc@example.com">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" placeholder="Email subject">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="8" placeholder="Type your message here..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Attachments</label>
+                            <input type="file" class="form-control" multiple>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-1"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary">
+                        <i class="bi bi-file-earmark-text me-1"></i>
+                        Save Draft
+                    </button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="bi bi-send me-1"></i>
+                        Send Email
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        function selectEmail(element, emailId) {
+            // Remove active class from all emails
+            document.querySelectorAll('.email-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add active class to selected email
+            element.classList.add('selected');
+            element.classList.remove('unread');
+            
+            // Hide all email contents
+            document.querySelectorAll('.email-content').forEach(content => {
+                content.classList.remove('show');
+            });
+            
+            // Show selected email content
+            const emailContent = document.getElementById(`email${emailId}Content`);
+            if (emailContent) {
+                emailContent.classList.add('show');
+            }
+        }
+        
+        function refreshEmails() {
+            const refreshBtn = event.target.closest('button');
+            const icon = refreshBtn.querySelector('i');
+            
+            icon.style.animation = 'spin 1s linear infinite';
+            
+            setTimeout(() => {
+                icon.style.animation = '';
+                showNotification('Emails refreshed successfully!', 'success');
+            }, 1000);
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Auto-select first email on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstEmail = document.querySelector('.email-item');
+            if (firstEmail) {
+                selectEmail(firstEmail, 1);
+            }
+        });
+    </script>
+</body>
+</html>

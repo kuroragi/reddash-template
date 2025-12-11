@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Pages</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link active" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="row mb-4">
+                    <div class="col">
+                        <h1 class="h3 mb-0">Page Layouts</h1>
+                        <p class="text-muted">Different page layout examples and templates</p>
+                    </div>
+                </div>
+
+                <!-- Page Templates Grid -->
+                <div class="row">
+                    <!-- Profile Page -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary text-white rounded p-2 me-3">
+                                        <i class="bi bi-person-circle fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Profile Page</h5>
+                                        <small class="text-muted">User profile layout</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Complete user profile page with personal information, settings, and activity history.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="profile.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('profile')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Login Page -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-success text-white rounded p-2 me-3">
+                                        <i class="bi bi-box-arrow-in-right fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Login Page</h5>
+                                        <small class="text-muted">Authentication layout</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Clean and modern login page with form validation and responsive design.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="login.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('login')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Register Page -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-warning text-white rounded p-2 me-3">
+                                        <i class="bi bi-person-plus fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Register Page</h5>
+                                        <small class="text-muted">User registration</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">User registration form with step-by-step process and email verification.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="register.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('register')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Page -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-info text-white rounded p-2 me-3">
+                                        <i class="bi bi-receipt fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Invoice Page</h5>
+                                        <small class="text-muted">Billing layout</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Professional invoice template with itemized billing and payment information.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="invoice.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('invoice')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 404 Error Page -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-danger text-white rounded p-2 me-3">
+                                        <i class="bi bi-exclamation-triangle fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">404 Error Page</h5>
+                                        <small class="text-muted">Error handling</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">User-friendly 404 error page with navigation options and search functionality.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="404.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('404')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance Page -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-secondary text-white rounded p-2 me-3">
+                                        <i class="bi bi-tools fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Maintenance Page</h5>
+                                        <small class="text-muted">Coming soon layout</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Maintenance mode page with countdown timer and notification signup.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="maintenance.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('maintenance')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Inbox -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary text-white rounded p-2 me-3">
+                                        <i class="bi bi-envelope-fill fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Email Inbox</h5>
+                                        <small class="text-muted">Email management</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Complete email management interface with compose, filters, and organized inbox.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="inbox.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('inbox')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-success text-white rounded p-2 me-3">
+                                        <i class="bi bi-calendar-event fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Calendar</h5>
+                                        <small class="text-muted">Schedule management</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Interactive calendar with month/week views, event management, and scheduling features.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="calendar.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('calendar')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kanban Board -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-warning text-white rounded p-2 me-3">
+                                        <i class="bi bi-kanban fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Kanban Board</h5>
+                                        <small class="text-muted">Project management</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Drag-and-drop project management board with tasks, priorities, and team collaboration.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="kanban.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('kanban')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pricing Plans -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-info text-white rounded p-2 me-3">
+                                        <i class="bi bi-currency-dollar fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Pricing Plans</h5>
+                                        <small class="text-muted">Subscription pricing</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Professional pricing page with plans comparison, testimonials, and FAQ section.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="pricing.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('pricing')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact & Support -->
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-dark text-white rounded p-2 me-3">
+                                        <i class="bi bi-headset fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-0">Contact & Support</h5>
+                                        <small class="text-muted">Customer support</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">Comprehensive contact page with live chat, support tickets, and knowledge base.</p>
+                                <div class="d-flex gap-2">
+                                    <a href="contact.html" class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-eye me-1"></i>
+                                        Preview
+                                    </a>
+                                    <button class="btn btn-primary btn-sm" onclick="useTemplate('contact')">
+                                        <i class="bi bi-download me-1"></i>
+                                        Use Template
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page Layouts Demo -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Sample Page Layouts</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <!-- Sidebar Layout -->
+                                    <div class="col-md-4 mb-3">
+                                        <div class="border rounded p-3 text-center">
+                                            <div class="row g-1">
+                                                <div class="col-4">
+                                                    <div class="bg-primary rounded" style="height: 60px;"></div>
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="bg-light rounded mb-1" style="height: 15px;"></div>
+                                                    <div class="bg-light rounded mb-1" style="height: 15px;"></div>
+                                                    <div class="bg-light rounded" style="height: 15px;"></div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mt-2 mb-0">Sidebar Layout</h6>
+                                            <small class="text-muted">Current layout</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Top Navigation -->
+                                    <div class="col-md-4 mb-3">
+                                        <div class="border rounded p-3 text-center">
+                                            <div class="bg-primary rounded mb-1" style="height: 15px;"></div>
+                                            <div class="row g-1">
+                                                <div class="col-6">
+                                                    <div class="bg-light rounded" style="height: 45px;"></div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="bg-light rounded" style="height: 45px;"></div>
+                                                </div>
+                                            </div>
+                                            <h6 class="mt-2 mb-0">Top Navigation</h6>
+                                            <small class="text-muted">Horizontal menu</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Full Width -->
+                                    <div class="col-md-4 mb-3">
+                                        <div class="border rounded p-3 text-center">
+                                            <div class="bg-light rounded mb-1" style="height: 15px;"></div>
+                                            <div class="bg-light rounded mb-1" style="height: 30px;"></div>
+                                            <div class="bg-light rounded" style="height: 15px;"></div>
+                                            <h6 class="mt-2 mb-0">Full Width</h6>
+                                            <small class="text-muted">No sidebar</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Usage Guidelines -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-info-circle text-primary me-2"></i>
+                                    Template Usage Guidelines
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Getting Started</h6>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="bi bi-check-circle text-success me-2"></i>
+                                                All templates are responsive and mobile-friendly
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-check-circle text-success me-2"></i>
+                                                Bootstrap 5.3+ compatible
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-check-circle text-success me-2"></i>
+                                                Consistent design system with custom CSS
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-check-circle text-success me-2"></i>
+                                                Bootstrap Icons integration
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Customization</h6>
+                                        <ul class="list-unstyled">
+                                            <li class="mb-2">
+                                                <i class="bi bi-palette text-primary me-2"></i>
+                                                Modify CSS variables for brand colors
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-code-square text-primary me-2"></i>
+                                                Add custom JavaScript for interactions
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-grid text-primary me-2"></i>
+                                                Flexible grid system for layouts
+                                            </li>
+                                            <li class="mb-2">
+                                                <i class="bi bi-phone text-primary me-2"></i>
+                                                Mobile-first responsive approach
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    
+    <script>
+        // Use Template functionality
+        function useTemplate(templateName) {
+            const templates = {
+                'profile': {
+                    name: 'Profile Page',
+                    description: 'Complete user profile with personal info and activity timeline'
+                },
+                'login': {
+                    name: 'Login Page',
+                    description: 'Clean authentication form with social login options'
+                },
+                'register': {
+                    name: 'Register Page',
+                    description: 'Multi-step registration with validation and progress indicator'
+                },
+                'invoice': {
+                    name: 'Invoice Template',
+                    description: 'Professional invoice with itemized billing and payment info'
+                },
+                '404': {
+                    name: '404 Error Page',
+                    description: 'User-friendly error page with search and navigation'
+                },
+                'maintenance': {
+                    name: 'Maintenance Page',
+                    description: 'Coming soon page with countdown and notification signup'
+                },
+                'inbox': {
+                    name: 'Email Inbox',
+                    description: 'Complete email management with compose, filters, and organized interface'
+                },
+                'calendar': {
+                    name: 'Calendar Page',
+                    description: 'Interactive calendar with month/week views and event management'
+                },
+                'kanban': {
+                    name: 'Kanban Board',
+                    description: 'Drag-and-drop project management with tasks and team collaboration'
+                },
+                'pricing': {
+                    name: 'Pricing Plans',
+                    description: 'Professional pricing page with comparison tables and testimonials'
+                },
+                'contact': {
+                    name: 'Contact & Support',
+                    description: 'Comprehensive contact page with live chat and support features'
+                }
+            };
+            
+            const template = templates[templateName];
+            
+            if (template) {
+                const downloadContent = `
+Template: ${template.name}
+Description: ${template.description}
+File: ${templateName}.html
+
+Instructions:
+1. Copy the HTML file to your project
+2. Update links and references as needed
+3. Customize colors and content
+4. Test responsiveness across devices
+
+Features included:
+- Bootstrap 5.3.2 integration
+- Responsive design
+- Modern UI components
+- Cross-browser compatibility
+                `;
+                
+                // Create a blob and download
+                const blob = new Blob([downloadContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${templateName}-template-info.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // Show success message
+                showNotification(`${template.name} template info downloaded!`, 'success');
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

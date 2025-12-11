@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Icons</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link active" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="row mb-4">
+                    <div class="col">
+                        <h1 class="h3 mb-0">Bootstrap Icons</h1>
+                        <p class="text-muted">Complete collection of Bootstrap Icons</p>
+                    </div>
+                    <div class="col-auto">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search icons..." id="iconSearch">
+                            <button class="btn btn-outline-secondary" type="button">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Icon Categories -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Icon Categories</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <div class="category-item p-3 text-center border rounded cursor-pointer" data-category="general">
+                                            <i class="bi bi-house fs-2 text-primary mb-2"></i>
+                                            <h6>General</h6>
+                                            <small class="text-muted">Basic icons</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="category-item p-3 text-center border rounded cursor-pointer" data-category="communication">
+                                            <i class="bi bi-chat-dots fs-2 text-success mb-2"></i>
+                                            <h6>Communication</h6>
+                                            <small class="text-muted">Chat & social</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="category-item p-3 text-center border rounded cursor-pointer" data-category="commerce">
+                                            <i class="bi bi-cart fs-2 text-warning mb-2"></i>
+                                            <h6>Commerce</h6>
+                                            <small class="text-muted">Shopping & business</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="category-item p-3 text-center border rounded cursor-pointer" data-category="media">
+                                            <i class="bi bi-play-circle fs-2 text-info mb-2"></i>
+                                            <h6>Media</h6>
+                                            <small class="text-muted">Audio & video</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Icons Grid -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">All Icons</h5>
+                                <div class="d-flex gap-2">
+                                    <small class="text-muted align-self-center">Click on any icon to copy its class name</small>
+                                    <button class="btn btn-outline-primary btn-sm" id="showAllBtn">Show All</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3" id="iconsGrid">
+                                    <!-- General Icons -->
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="general">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-house fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-house</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="general">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-gear fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-gear</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="general">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-search fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-search</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="general">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-bell fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-bell</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="general">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-star fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-star</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="general">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-heart fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-heart</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Communication Icons -->
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="communication">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-chat fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-chat</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="communication">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-envelope fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-envelope</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="communication">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-telephone fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-telephone</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="communication">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-share fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-share</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="communication">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-reply fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-reply</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="communication">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-messenger fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-messenger</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Commerce Icons -->
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="commerce">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-cart fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-cart</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="commerce">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-credit-card fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-credit-card</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="commerce">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-bag fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-bag</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="commerce">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-currency-dollar fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-currency-dollar</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="commerce">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-receipt fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-receipt</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="commerce">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-shop fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-shop</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Media Icons -->
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="media">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-play fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-play</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="media">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-pause fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-pause</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="media">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-stop fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-stop</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="media">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-volume-up fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-volume-up</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="media">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-camera fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-camera</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 icon-item" data-category="media">
+                                        <div class="icon-box p-3 text-center border rounded">
+                                            <i class="bi bi-image fs-4 mb-2"></i>
+                                            <small class="d-block text-muted">bi-image</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const iconSearch = document.getElementById('iconSearch');
+            const iconItems = document.querySelectorAll('.icon-item');
+            const categoryItems = document.querySelectorAll('.category-item');
+            const iconBoxes = document.querySelectorAll('.icon-box');
+            const showAllBtn = document.getElementById('showAllBtn');
+
+            // Search functionality
+            iconSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                iconItems.forEach(item => {
+                    const iconName = item.querySelector('small').textContent.toLowerCase();
+                    if (iconName.includes(searchTerm)) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+
+            // Category filtering
+            categoryItems.forEach(categoryItem => {
+                categoryItem.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    
+                    // Remove active class from all categories
+                    categoryItems.forEach(item => item.classList.remove('border-primary'));
+                    // Add active class to clicked category
+                    this.classList.add('border-primary');
+                    
+                    // Filter icons
+                    iconItems.forEach(item => {
+                        if (item.dataset.category === category) {
+                            item.style.display = '';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Show all icons
+            showAllBtn.addEventListener('click', function() {
+                iconItems.forEach(item => item.style.display = '');
+                categoryItems.forEach(item => item.classList.remove('border-primary'));
+                iconSearch.value = '';
+            });
+
+            // Copy icon class on click
+            iconBoxes.forEach(iconBox => {
+                iconBox.addEventListener('click', function() {
+                    const iconClass = this.querySelector('small').textContent;
+                    
+                    // Copy to clipboard
+                    navigator.clipboard.writeText(iconClass).then(function() {
+                        // Show feedback
+                        const originalContent = iconBox.innerHTML;
+                        iconBox.innerHTML = '<i class="bi bi-check-circle fs-4 text-success mb-2"></i><small class="d-block text-success">Copied!</small>';
+                        
+                        setTimeout(() => {
+                            iconBox.innerHTML = originalContent;
+                        }, 1000);
+                    });
+                });
+            });
+        });
+    </script>
+
+    <style>
+        .icon-box {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .icon-box:hover {
+            background-color: #f8f9fa;
+            border-color: #dc3545 !important;
+            transform: translateY(-2px);
+        }
+        
+        .category-item {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .category-item:hover {
+            background-color: #f8f9fa;
+            border-color: #dc3545 !important;
+        }
+        
+        .cursor-pointer {
+            cursor: pointer;
+        }
+    </style>
+</body>
+</html>

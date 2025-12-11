@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Forms</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- Quill Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/universal.css">
+    <style>
+        .file-upload-area {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload-area:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .ql-editor {
+            min-height: 150px;
+        }
+        
+        .ql-toolbar {
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+        }
+        
+        .ql-container {
+            border-bottom-left-radius: var(--border-radius);
+            border-bottom-right-radius: var(--border-radius);
+        }
+        
+        /* Select2 Custom Styles */
+        .select2-container--default .select2-selection--single {
+            height: 38px;
+            border: 1px solid #ced4da;
+            border-radius: var(--border-radius);
+            padding: 6px 12px;
+        }
+        
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 24px;
+            padding-left: 0;
+        }
+        
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px;
+            right: 8px;
+        }
+        
+        .select2-container--default .select2-selection--multiple {
+            border: 1px solid #ced4da;
+            border-radius: var(--border-radius);
+            min-height: 38px;
+        }
+        
+        .select2-container--default .select2-selection--multiple .select2-selection__choice {
+            background-color: var(--bs-primary);
+            border: 1px solid var(--bs-primary);
+            color: white;
+            border-radius: var(--border-radius-sm);
+        }
+        
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+            color: rgba(255, 255, 255, 0.8);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .select2-dropdown {
+            border-radius: var(--border-radius);
+            border: 1px solid #ced4da;
+        }
+        
+        .select2-container--default .select2-results__option--highlighted[aria-selected] {
+            background-color: var(--bs-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="../index.html" class="menu-link" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="forms.html" class="menu-link active" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="row mb-4">
+                    <div class="col">
+                        <h1 class="h3 mb-0">Forms</h1>
+                        <p class="text-muted">Various form components and layouts</p>
+                    </div>
+                </div>
+
+                <!-- Basic Form -->
+                <div class="row">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Basic Form</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="firstName" class="form-label">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" placeholder="Enter first name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="lastName" class="form-label">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" placeholder="Enter last name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" placeholder="Enter email">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="password" placeholder="Enter password">
+                                    </div>
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="agreeTerms">
+                                        <label class="form-check-label" for="agreeTerms">
+                                            I agree to the terms and conditions
+                                        </label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                    <button type="reset" class="btn btn-secondary ms-2">Reset</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Select & Options</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="country" class="form-label">Country (Select2)</label>
+                                        <select class="form-select select2-single" id="country" style="width: 100%">
+                                            <option></option>
+                                            <option value="id" data-flag="🇮🇩">Indonesia</option>
+                                            <option value="my" data-flag="🇲🇾">Malaysia</option>
+                                            <option value="sg" data-flag="🇸🇬">Singapore</option>
+                                            <option value="th" data-flag="🇹🇭">Thailand</option>
+                                            <option value="ph" data-flag="🇵🇭">Philippines</option>
+                                            <option value="vn" data-flag="🇻🇳">Vietnam</option>
+                                            <option value="us" data-flag="🇺🇸">United States</option>
+                                            <option value="uk" data-flag="🇬🇧">United Kingdom</option>
+                                            <option value="jp" data-flag="🇯🇵">Japan</option>
+                                            <option value="kr" data-flag="🇰🇷">South Korea</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="gender" class="form-label">Gender</label>
+                                        <div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="gender" id="male" value="male">
+                                                <label class="form-check-label" for="male">Male</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                                                <label class="form-check-label" for="female">Female</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="hobbies" class="form-label">Hobbies</label>
+                                        <div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="reading" id="reading">
+                                                <label class="form-check-label" for="reading">Reading</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="sports" id="sports">
+                                                <label class="form-check-label" for="sports">Sports</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="music" id="music">
+                                                <label class="form-check-label" for="music">Music</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="bio" class="form-label">Bio</label>
+                                        <textarea class="form-control" id="bio" rows="3" placeholder="Tell us about yourself"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Form -->
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Advanced Form</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="companyName" class="form-label">Company Name</label>
+                                            <input type="text" class="form-control" id="companyName" placeholder="Enter company name">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="industry" class="form-label">Industry (Select2)</label>
+                                            <select class="form-select select2-single" id="industry" style="width: 100%">
+                                                <option></option>
+                                                <option value="tech" data-icon="bi-cpu">Technology</option>
+                                                <option value="finance" data-icon="bi-bank">Finance & Banking</option>
+                                                <option value="healthcare" data-icon="bi-hospital">Healthcare</option>
+                                                <option value="education" data-icon="bi-book">Education</option>
+                                                <option value="retail" data-icon="bi-shop">Retail & E-commerce</option>
+                                                <option value="manufacturing" data-icon="bi-gear">Manufacturing</option>
+                                                <option value="agriculture" data-icon="bi-tree">Agriculture</option>
+                                                <option value="construction" data-icon="bi-hammer">Construction</option>
+                                                <option value="transport" data-icon="bi-truck">Transportation</option>
+                                                <option value="media" data-icon="bi-camera-video">Media & Entertainment</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="employees" class="form-label">Number of Employees</label>
+                                            <input type="number" class="form-control" id="employees" placeholder="0">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="website" class="form-label">Website</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">https://</span>
+                                                <input type="text" class="form-control" id="website" placeholder="example.com">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">
+                                                    <i class="bi bi-telephone"></i>
+                                                </span>
+                                                <input type="tel" class="form-control" id="phone" placeholder="+62 xxx xxxx xxxx">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Address</label>
+                                        <textarea class="form-control" id="address" rows="2" placeholder="Enter full address"></textarea>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="city" class="form-label">City</label>
+                                            <input type="text" class="form-control" id="city" placeholder="Enter city">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="state" class="form-label">State/Province</label>
+                                            <input type="text" class="form-control" id="state" placeholder="Enter state">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="zip" class="form-label">ZIP Code</label>
+                                            <input type="text" class="form-control" id="zip" placeholder="Enter ZIP code">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="logo" class="form-label">Company Logo</label>
+                                        <input class="form-control" type="file" id="logo" accept="image/*">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" role="switch" id="newsletter">
+                                            <label class="form-check-label" for="newsletter">Subscribe to newsletter</label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            Submit
+                                        </button>
+                                        <button type="button" class="btn btn-secondary">
+                                            <i class="bi bi-arrow-clockwise me-1"></i>
+                                            Reset
+                                        </button>
+                                        <button type="button" class="btn btn-outline-primary">
+                                            <i class="bi bi-eye me-1"></i>
+                                            Preview
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rich Text Editor -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Rich Text Editor</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="articleTitle" class="form-label">Article Title</label>
+                                        <input type="text" class="form-control" id="articleTitle" placeholder="Enter article title">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Content</label>
+                                        <div id="editor" style="height: 200px;"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="tags" class="form-label">Tags</label>
+                                        <input type="text" class="form-control" id="tags" placeholder="Enter tags separated by commas">
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-primary">
+                                            <i class="bi bi-save me-1"></i>
+                                            Save Draft
+                                        </button>
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="bi bi-send me-1"></i>
+                                            Publish
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary">
+                                            <i class="bi bi-eye me-1"></i>
+                                            Preview
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Select2 Variations -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Select2 Advanced Dropdowns</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="select2-search" class="form-label">Searchable Select</label>
+                                        <select class="form-select select2-search" id="select2-search" style="width: 100%">
+                                            <option></option>
+                                            <option value="jakarta">Jakarta</option>
+                                            <option value="surabaya">Surabaya</option>
+                                            <option value="bandung">Bandung</option>
+                                            <option value="medan">Medan</option>
+                                            <option value="semarang">Semarang</option>
+                                            <option value="makassar">Makassar</option>
+                                            <option value="palembang">Palembang</option>
+                                            <option value="tangerang">Tangerang</option>
+                                            <option value="bekasi">Bekasi</option>
+                                            <option value="depok">Depok</option>
+                                        </select>
+                                        <small class="text-muted">Type to search cities</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="select2-tags" class="form-label">Tags (Allow Custom)</label>
+                                        <select class="form-select select2-tags" id="select2-tags" multiple="multiple" style="width: 100%">
+                                            <option value="urgent" selected>Urgent</option>
+                                            <option value="important" selected>Important</option>
+                                            <option value="bug">Bug Fix</option>
+                                            <option value="feature">Feature</option>
+                                            <option value="enhancement">Enhancement</option>
+                                            <option value="documentation">Documentation</option>
+                                        </select>
+                                        <small class="text-muted">Add custom tags by typing</small>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="select2-grouped" class="form-label">Grouped Options</label>
+                                        <select class="form-select select2-grouped" id="select2-grouped" style="width: 100%">
+                                            <option></option>
+                                            <optgroup label="Frontend">
+                                                <option value="react">React</option>
+                                                <option value="vue">Vue.js</option>
+                                                <option value="angular">Angular</option>
+                                                <option value="svelte">Svelte</option>
+                                            </optgroup>
+                                            <optgroup label="Backend">
+                                                <option value="nodejs">Node.js</option>
+                                                <option value="php">PHP</option>
+                                                <option value="python">Python</option>
+                                                <option value="java">Java</option>
+                                            </optgroup>
+                                            <optgroup label="Database">
+                                                <option value="mysql">MySQL</option>
+                                                <option value="postgresql">PostgreSQL</option>
+                                                <option value="mongodb">MongoDB</option>
+                                                <option value="redis">Redis</option>
+                                            </optgroup>
+                                        </select>
+                                        <small class="text-muted">Options grouped by category</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="select2-ajax" class="form-label">AJAX Search (Demo)</label>
+                                        <select class="form-select select2-ajax" id="select2-ajax" style="width: 100%">
+                                            <option value="3620194" selected="selected">Jakarta, Indonesia</option>
+                                        </select>
+                                        <small class="text-muted">Simulated AJAX search for cities</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Button Variations -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Button Variations</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <h6>Solid Buttons</h6>
+                                        <div class="d-flex flex-wrap gap-2 mb-3">
+                                            <button class="btn btn-primary">
+                                                <i class="bi bi-plus me-1"></i>
+                                                Primary
+                                            </button>
+                                            <button class="btn btn-success">
+                                                <i class="bi bi-check me-1"></i>
+                                                Success
+                                            </button>
+                                            <button class="btn btn-warning">
+                                                <i class="bi bi-exclamation-triangle me-1"></i>
+                                                Warning
+                                            </button>
+                                            <button class="btn btn-danger">
+                                                <i class="bi bi-x me-1"></i>
+                                                Danger
+                                            </button>
+                                        </div>
+                                        
+                                        <h6>Button Sizes</h6>
+                                        <div class="d-flex flex-wrap align-items-center gap-2">
+                                            <button class="btn btn-primary btn-sm">Small</button>
+                                            <button class="btn btn-primary">Default</button>
+                                            <button class="btn btn-primary btn-lg">Large</button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-4">
+                                        <h6>Outline Buttons</h6>
+                                        <div class="d-flex flex-wrap gap-2 mb-3">
+                                            <button class="btn btn-outline-primary">
+                                                <i class="bi bi-download me-1"></i>
+                                                Download
+                                            </button>
+                                            <button class="btn btn-outline-success">
+                                                <i class="bi bi-share me-1"></i>
+                                                Share
+                                            </button>
+                                            <button class="btn btn-outline-info">
+                                                <i class="bi bi-info-circle me-1"></i>
+                                                Info
+                                            </button>
+                                        </div>
+                                        
+                                        <h6>Icon Buttons</h6>
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <button class="btn btn-primary">
+                                                <i class="bi bi-heart"></i>
+                                            </button>
+                                            <button class="btn btn-outline-secondary">
+                                                <i class="bi bi-bookmark"></i>
+                                            </button>
+                                            <button class="btn btn-success">
+                                                <i class="bi bi-thumbs-up"></i>
+                                            </button>
+                                            <button class="btn btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Variations -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Input Variations</h5>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="floatingInput" class="form-label">Floating Label Input</label>
+                                            <div class="form-floating">
+                                                <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                                                <label for="floatingInput">Email address</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="inputGroup" class="form-label">Input Group</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">@</span>
+                                                <input type="text" class="form-control" placeholder="Username">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3">
+                                            <label for="colorInput" class="form-label">Color Picker</label>
+                                            <input type="color" class="form-control form-control-color" id="colorInput" value="#dc3545">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="rangeInput" class="form-label">Range Slider</label>
+                                            <input type="range" class="form-range" id="rangeInput" min="0" max="100" value="50">
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <label for="dateInput" class="form-label">Date Input</label>
+                                            <input type="date" class="form-control" id="dateInput">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">File Upload with Preview</label>
+                                            <div class="file-upload-area border-2 border-dashed rounded p-4 text-center">
+                                                <i class="bi bi-cloud-upload fs-1 text-muted mb-2"></i>
+                                                <p class="mb-2">Drag & drop files here or click to browse</p>
+                                                <input type="file" class="form-control" multiple accept="image/*">
+                                                <small class="text-muted">Supports: JPG, PNG, GIF up to 5MB</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Skills & Technologies (Select2 Multi-Select)</label>
+                                            <select class="form-select select2-multiple" multiple="multiple" id="skills" style="width: 100%">
+                                                <option value="html" selected>HTML</option>
+                                                <option value="css" selected>CSS</option>
+                                                <option value="javascript">JavaScript</option>
+                                                <option value="bootstrap">Bootstrap</option>
+                                                <option value="react">React</option>
+                                                <option value="vue">Vue.js</option>
+                                                <option value="angular">Angular</option>
+                                                <option value="node">Node.js</option>
+                                                <option value="php">PHP</option>
+                                                <option value="python">Python</option>
+                                                <option value="java">Java</option>
+                                                <option value="csharp">C#</option>
+                                                <option value="sql">SQL</option>
+                                                <option value="mongodb">MongoDB</option>
+                                                <option value="git">Git</option>
+                                                <option value="docker">Docker</option>
+                                                <option value="aws">AWS</option>
+                                                <option value="azure">Azure</option>
+                                            </select>
+                                            <small class="text-muted">Search and select multiple skills</small>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Validation -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Form Validation</h5>
+                            </div>
+                            <div class="card-body">
+                                <form class="needs-validation" novalidate>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="validationCustom01" class="form-label">First name</label>
+                                            <input type="text" class="form-control" id="validationCustom01" value="Mark" required>
+                                            <div class="valid-feedback">Looks good!</div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="validationCustom02" class="form-label">Last name</label>
+                                            <input type="text" class="form-control" id="validationCustom02" value="Otto" required>
+                                            <div class="valid-feedback">Looks good!</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="validationCustomUsername" class="form-label">Username</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text">@</span>
+                                                <input type="text" class="form-control" id="validationCustomUsername" required>
+                                                <div class="invalid-feedback">Please choose a username.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="validationCustom05" class="form-label">Zip</label>
+                                            <input type="text" class="form-control" id="validationCustom05" required>
+                                            <div class="invalid-feedback">Please provide a valid zip.</div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="invalidCheck" required>
+                                            <label class="form-check-label" for="invalidCheck">
+                                                Agree to terms and conditions
+                                            </label>
+                                            <div class="invalid-feedback">You must agree before submitting.</div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" type="submit">Submit form</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="../assets/js/universal.js"></script>
+    <script>
+        // Initialize Rich Text Editor and Select2
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Select2
+            initializeSelect2();
+            
+            // Quill Rich Text Editor
+            if (document.getElementById('editor')) {
+                var quill = new Quill('#editor', {
+                    theme: 'snow',
+                    placeholder: 'Write your content here...',
+                    modules: {
+                        toolbar: [
+                            [{ 'header': [1, 2, 3, false] }],
+                            ['bold', 'italic', 'underline', 'strike'],
+                            [{ 'color': [] }, { 'background': [] }],
+                            [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                            [{ 'align': [] }],
+                            ['link', 'image'],
+                            ['clean']
+                        ]
+                    }
+                });
+            }
+        });
+        
+        // Initialize all Select2 components
+        function initializeSelect2() {
+            // Basic single select with search
+            $('.select2-single').select2({
+                placeholder: 'Choose an option...',
+                allowClear: true,
+                templateResult: formatOption,
+                templateSelection: formatOption
+            });
+            
+            // Multi-select
+            $('.select2-multiple').select2({
+                placeholder: 'Select multiple options...',
+                allowClear: true,
+                tags: false
+            });
+            
+            // Searchable select
+            $('.select2-search').select2({
+                placeholder: 'Search for a city...',
+                allowClear: true,
+                minimumInputLength: 0
+            });
+            
+            // Tags with custom input
+            $('.select2-tags').select2({
+                placeholder: 'Select or add tags...',
+                allowClear: true,
+                tags: true,
+                tokenSeparators: [',', ' ']
+            });
+            
+            // Grouped options
+            $('.select2-grouped').select2({
+                placeholder: 'Select technology...',
+                allowClear: true
+            });
+            
+            // AJAX simulation
+            $('.select2-ajax').select2({
+                placeholder: 'Search for a city...',
+                allowClear: true,
+                minimumInputLength: 1,
+                ajax: {
+                    delay: 250,
+                    transport: function (params, success, failure) {
+                        // Simulate AJAX call with static data
+                        setTimeout(function() {
+                            const cities = [
+                                {id: '3620194', text: 'Jakarta, Indonesia'},
+                                {id: '1642911', text: 'Surabaya, Indonesia'},
+                                {id: '1650357', text: 'Bandung, Indonesia'},
+                                {id: '1214520', text: 'Medan, Indonesia'},
+                                {id: '1627896', text: 'Semarang, Indonesia'},
+                                {id: '1636544', text: 'Makassar, Indonesia'},
+                                {id: '1633419', text: 'Palembang, Indonesia'},
+                                {id: '1621177', text: 'Tangerang, Indonesia'},
+                                {id: '1650527', text: 'Bekasi, Indonesia'},
+                                {id: '1645133', text: 'Depok, Indonesia'}
+                            ];
+                            
+                            const query = params.data.q ? params.data.q.toLowerCase() : '';
+                            const filteredCities = cities.filter(city => 
+                                city.text.toLowerCase().includes(query)
+                            );
+                            
+                            success({
+                                results: filteredCities,
+                                pagination: {more: false}
+                            });
+                        }, 300);
+                    },
+                    cache: true
+                }
+            });
+        }
+        
+        // Format options with icons and flags
+        function formatOption(option) {
+            if (!option.id) {
+                return option.text;
+            }
+            
+            const $option = $(option.element);
+            const flag = $option.data('flag');
+            const icon = $option.data('icon');
+            
+            if (flag) {
+                return $('<span>' + flag + ' ' + option.text + '</span>');
+            }
+            
+            if (icon) {
+                return $('<span><i class="bi ' + icon + ' me-2"></i>' + option.text + '</span>');
+            }
+            
+            return option.text;
+        }
+        
+        // File upload drag and drop
+        const fileUploadAreas = document.querySelectorAll('.file-upload-area');
+        fileUploadAreas.forEach(area => {
+            const fileInput = area.querySelector('input[type="file"]');
+            
+            area.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                area.classList.add('border-primary');
+            });
+            
+            area.addEventListener('dragleave', () => {
+                area.classList.remove('border-primary');
+            });
+            
+            area.addEventListener('drop', (e) => {
+                e.preventDefault();
+                area.classList.remove('border-primary');
+                fileInput.files = e.dataTransfer.files;
+            });
+            
+            area.addEventListener('click', () => {
+                fileInput.click();
+            });
+        });
+        
+        // jQuery ready function for Select2 events
+        $(document).ready(function() {
+            // Select2 change events
+            $('#country').on('select2:select', function (e) {
+                console.log('Country selected:', e.params.data);
+            });
+            
+            $('#industry').on('select2:select', function (e) {
+                console.log('Industry selected:', e.params.data);
+            });
+            
+            $('#skills').on('select2:select select2:unselect', function (e) {
+                console.log('Skills updated:', $(this).val());
+            });
+            
+            // Tags select event
+            $('#select2-tags').on('select2:select select2:unselect', function (e) {
+                console.log('Tags updated:', $(this).val());
+            });
+        });
+        
+        // Form validation
+        (function() {
+            'use strict';
+            window.addEventListener('load', function() {
+                var forms = document.getElementsByClassName('needs-validation');
+                var validation = Array.prototype.filter.call(forms, function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (form.checkValidity() === false) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+    </script>
+</body>
+</html>

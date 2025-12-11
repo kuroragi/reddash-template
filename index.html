@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- Custom CSS -->
+    <link href="assets/css/universal.css" rel="stylesheet">
+    <style>
+        /* Theme Configuration Variables */
+        :root {
+            --theme-primary: #dc3545;
+            --theme-primary-rgb: 220, 53, 69;
+            --theme-primary-dark: #b91c1c;
+            --theme-primary-light: #fecaca;
+        }
+        
+        /* Theme Classes */
+        .theme-red {
+            --theme-primary: #dc3545;
+            --theme-primary-rgb: 220, 53, 69;
+            --theme-primary-dark: #b91c1c;
+            --theme-primary-light: #fecaca;
+        }
+        
+        .theme-blue {
+            --theme-primary: #3b82f6;
+            --theme-primary-rgb: 59, 130, 246;
+            --theme-primary-dark: #1d4ed8;
+            --theme-primary-light: #bfdbfe;
+        }
+        
+        .theme-green {
+            --theme-primary: #10b981;
+            --theme-primary-rgb: 16, 185, 129;
+            --theme-primary-dark: #047857;
+            --theme-primary-light: #a7f3d0;
+        }
+        
+        .theme-purple {
+            --theme-primary: #8b5cf6;
+            --theme-primary-rgb: 139, 92, 246;
+            --theme-primary-dark: #6d28d9;
+            --theme-primary-light: #c4b5fd;
+        }
+        
+        .theme-orange {
+            --theme-primary: #f59e0b;
+            --theme-primary-rgb: 245, 158, 11;
+            --theme-primary-dark: #d97706;
+            --theme-primary-light: #fde68a;
+        }
+        
+        .theme-pink {
+            --theme-primary: #ec4899;
+            --theme-primary-rgb: 236, 72, 153;
+            --theme-primary-dark: #be185d;
+            --theme-primary-light: #fbcfe8;
+        }
+        
+        /* Apply theme colors to elements */
+        body {
+            --bs-primary: var(--theme-primary);
+            --bs-primary-rgb: var(--theme-primary-rgb);
+        }
+        
+        .btn-primary,
+        .bg-primary,
+        .text-primary,
+        .sidebar .menu-link.active,
+        .progress-bar,
+        .stat-icon.bg-primary {
+            background-color: var(--theme-primary) !important;
+            border-color: var(--theme-primary) !important;
+            color: white !important;
+        }
+        
+        .text-primary {
+            color: var(--theme-primary) !important;
+        }
+        
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: var(--theme-primary-dark) !important;
+            border-color: var(--theme-primary-dark) !important;
+        }
+        
+        .sidebar.collapsed .sidebar-header h4 i {
+            color: var(--theme-primary) !important;
+        }
+        
+        .sidebar.collapsed .menu-link:hover i {
+            color: var(--theme-primary) !important;
+        }
+        
+        /* Theme Switcher Styles */
+        .theme-switcher {
+            position: relative;
+        }
+        
+        .theme-colors {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 1rem;
+            min-width: 200px;
+            z-index: 1050;
+            display: none;
+        }
+        
+        .theme-colors.show {
+            display: block;
+        }
+        
+        .theme-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.25rem;
+        }
+        
+        .theme-color:hover {
+            transform: scale(1.1);
+            border-color: #dee2e6;
+        }
+        
+        .theme-color.active {
+            border-color: #495057;
+            transform: scale(1.1);
+        }
+        
+        .theme-red-color { background-color: #dc3545; }
+        .theme-blue-color { background-color: #3b82f6; }
+        .theme-green-color { background-color: #10b981; }
+        .theme-purple-color { background-color: #8b5cf6; }
+        .theme-orange-color { background-color: #f59e0b; }
+        .theme-pink-color { background-color: #ec4899; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h4 class="text-white mb-0">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </h4>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- Main Navigation -->
+            <li class="menu-header">
+                <i class="bi bi-house me-2"></i>
+                <span>MAIN NAVIGATION</span>
+            </li>
+            <li class="menu-item">
+                <a href="index.html" class="menu-link active" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            
+            <!-- UI Elements -->
+            <li class="menu-header">
+                <i class="bi bi-palette me-2"></i>
+                <span>UI ELEMENTS</span>
+            </li>
+            <li class="menu-item">
+                <a href="pages/components.html" class="menu-link" data-page="components">
+                    <i class="bi bi-puzzle-fill"></i>
+                    <span>Components</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages/modals.html" class="menu-link" data-page="modals">
+                    <i class="bi bi-window-stack"></i>
+                    <span>Modals</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages/spinners.html" class="menu-link" data-page="spinners">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Spinners & Loading</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages/icons.html" class="menu-link" data-page="icons">
+                    <i class="bi bi-emoji-sunglasses"></i>
+                    <span>Icons</span>
+                </a>
+            </li>
+            
+            <!-- Forms & Data -->
+            <li class="menu-header">
+                <i class="bi bi-database me-2"></i>
+                <span>FORMS & DATA</span>
+            </li>
+            <li class="menu-item">
+                <a href="pages/forms.html" class="menu-link" data-page="forms">
+                    <i class="bi bi-ui-checks-grid"></i>
+                    <span>Forms</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages/tables.html" class="menu-link" data-page="tables">
+                    <i class="bi bi-table"></i>
+                    <span>Tables</span>
+                </a>
+            </li>
+            
+            <!-- Analytics -->
+            <li class="menu-header">
+                <i class="bi bi-graph-up me-2"></i>
+                <span>ANALYTICS</span>
+            </li>
+            <li class="menu-item">
+                <a href="pages/charts.html" class="menu-link" data-page="charts">
+                    <i class="bi bi-bar-chart-fill"></i>
+                    <span>Charts</span>
+                </a>
+            </li>
+            
+            <!-- System -->
+            <li class="menu-header">
+                <i class="bi bi-gear-wide me-2"></i>
+                <span>SYSTEM</span>
+            </li>
+            <li class="menu-item">
+                <a href="pages/users.html" class="menu-link" data-page="users">
+                    <i class="bi bi-people-fill"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages/pages.html" class="menu-link" data-page="pages">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Page Templates</span>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="pages/settings.html" class="menu-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container-fluid">
+                <button class="btn btn-outline-secondary me-3" id="sidebarToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                
+                <div class="navbar-nav ms-auto">
+                    <!-- Theme Switcher -->
+                    <div class="nav-item dropdown me-3">
+                        <button class="btn btn-outline-secondary" id="themeToggle" type="button">
+                            <i class="bi bi-palette2 me-1"></i>
+                            Theme
+                        </button>
+                        <div class="theme-colors" id="themeColors">
+                            <div class="mb-2">
+                                <strong class="text-muted">Choose Theme Color</strong>
+                            </div>
+                            <div class="d-flex flex-wrap">
+                                <div class="theme-color theme-red-color active" data-theme="red" title="Red Theme"></div>
+                                <div class="theme-color theme-blue-color" data-theme="blue" title="Blue Theme"></div>
+                                <div class="theme-color theme-green-color" data-theme="green" title="Green Theme"></div>
+                                <div class="theme-color theme-purple-color" data-theme="purple" title="Purple Theme"></div>
+                                <div class="theme-color theme-orange-color" data-theme="orange" title="Orange Theme"></div>
+                                <div class="theme-color theme-pink-color" data-theme="pink" title="Pink Theme"></div>
+                            </div>
+                            <div class="mt-3 pt-3 border-top">
+                                <small class="text-muted">Theme will be saved automatically</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar me-2">
+                                <i class="bi bi-person-circle fs-4"></i>
+                            </div>
+                            <span>Admin User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div class="content-wrapper">
+            <div class="container-fluid">
+                <!-- Page Header -->
+                <div class="row mb-4">
+                    <div class="col">
+                        <h1 class="h3 mb-0">Dashboard</h1>
+                        <p class="text-muted">Selamat datang di dashboard admin</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-primary">
+                                        <i class="bi bi-people text-white"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="stat-number">1,234</div>
+                                        <div class="stat-label">Total Users</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-success">
+                                        <i class="bi bi-cart-check text-white"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="stat-number">567</div>
+                                        <div class="stat-label">Orders</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-warning">
+                                        <i class="bi bi-currency-dollar text-white"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="stat-number">$12,345</div>
+                                        <div class="stat-label">Revenue</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-3">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stat-icon bg-info">
+                                        <i class="bi bi-graph-up text-white"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="stat-number">89%</div>
+                                        <div class="stat-label">Growth</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Sales Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="salesChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Traffic Sources</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="donutChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email & Tasks Section -->
+                <div class="row mb-4">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-envelope me-2"></i>
+                                    Recent Emails
+                                </h5>
+                                <button class="btn btn-sm btn-primary">
+                                    <i class="bi bi-plus me-1"></i>
+                                    Compose
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="email-list">
+                                    <div class="email-item d-flex align-items-center p-3 border-bottom">
+                                        <div class="email-avatar bg-primary text-white rounded-circle me-3">
+                                            <i class="bi bi-person"></i>
+                                        </div>
+                                        <div class="email-content flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="mb-1">Marketing Team</h6>
+                                                    <p class="text-muted mb-1">Q4 Campaign Performance Report</p>
+                                                    <small class="text-muted">The quarterly marketing campaign results are ready for review...</small>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">2 min ago</small>
+                                                    <div class="mt-1">
+                                                        <span class="badge bg-primary">Important</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="email-item d-flex align-items-center p-3 border-bottom">
+                                        <div class="email-avatar bg-success text-white rounded-circle me-3">
+                                            <i class="bi bi-person"></i>
+                                        </div>
+                                        <div class="email-content flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="mb-1">Support Team</h6>
+                                                    <p class="text-muted mb-1">Customer Issue Resolution</p>
+                                                    <small class="text-muted">Ticket #12345 has been resolved successfully...</small>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">15 min ago</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="email-item d-flex align-items-center p-3">
+                                        <div class="email-avatar bg-warning text-white rounded-circle me-3">
+                                            <i class="bi bi-person"></i>
+                                        </div>
+                                        <div class="email-content flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="mb-1">HR Department</h6>
+                                                    <p class="text-muted mb-1">Monthly Team Meeting</p>
+                                                    <small class="text-muted">Reminder: Monthly team meeting scheduled for tomorrow...</small>
+                                                </div>
+                                                <div class="text-end">
+                                                    <small class="text-muted">1 hour ago</small>
+                                                    <div class="mt-1">
+                                                        <span class="badge bg-warning">Reminder</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-outline-primary btn-sm">
+                                        <i class="bi bi-envelope me-1"></i>
+                                        View All Emails
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 mb-4">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-list-task me-2"></i>
+                                    Tasks
+                                </h5>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="task-list">
+                                    <div class="task-item d-flex align-items-center mb-3">
+                                        <input class="form-check-input me-3" type="checkbox" checked>
+                                        <div class="flex-grow-1">
+                                            <div class="task-title text-decoration-line-through text-muted">Review Q4 Reports</div>
+                                            <small class="text-success">Completed</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="task-item d-flex align-items-center mb-3">
+                                        <input class="form-check-input me-3" type="checkbox">
+                                        <div class="flex-grow-1">
+                                            <div class="task-title">Update Dashboard Design</div>
+                                            <small class="text-warning">In Progress</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="task-item d-flex align-items-center mb-3">
+                                        <input class="form-check-input me-3" type="checkbox">
+                                        <div class="flex-grow-1">
+                                            <div class="task-title">Client Meeting Preparation</div>
+                                            <small class="text-info">Due Tomorrow</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="task-item d-flex align-items-center mb-3">
+                                        <input class="form-check-input me-3" type="checkbox">
+                                        <div class="flex-grow-1">
+                                            <div class="task-title">Security Audit</div>
+                                            <small class="text-danger">High Priority</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="progress mb-3">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 75%"></div>
+                                </div>
+                                <small class="text-muted">3 of 4 tasks completed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications & Quick Actions -->
+                <div class="row mb-4">
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-bell me-2"></i>
+                                    Notifications
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="notification-list">
+                                    <div class="notification-item d-flex align-items-start mb-3">
+                                        <div class="notification-icon bg-primary text-white rounded-circle me-3">
+                                            <i class="bi bi-person-plus"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-title">New User Registration</div>
+                                            <small class="text-muted">3 new users registered today</small>
+                                            <div class="notification-time text-muted">5 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="notification-item d-flex align-items-start mb-3">
+                                        <div class="notification-icon bg-success text-white rounded-circle me-3">
+                                            <i class="bi bi-cart-check"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-title">Order Completed</div>
+                                            <small class="text-muted">Order #12345 has been processed</small>
+                                            <div class="notification-time text-muted">15 minutes ago</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="notification-item d-flex align-items-start">
+                                        <div class="notification-icon bg-warning text-white rounded-circle me-3">
+                                            <i class="bi bi-exclamation-triangle"></i>
+                                        </div>
+                                        <div class="notification-content">
+                                            <div class="notification-title">System Maintenance</div>
+                                            <small class="text-muted">Scheduled maintenance at 2 AM</small>
+                                            <div class="notification-time text-muted">1 hour ago</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-lightning me-2"></i>
+                                    Quick Actions
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-primary w-100 p-3">
+                                            <i class="bi bi-person-plus fs-4 mb-2"></i>
+                                            <div>Add User</div>
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-success w-100 p-3">
+                                            <i class="bi bi-envelope fs-4 mb-2"></i>
+                                            <div>Send Email</div>
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-warning w-100 p-3">
+                                            <i class="bi bi-file-earmark-text fs-4 mb-2"></i>
+                                            <div>New Report</div>
+                                        </button>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-outline-info w-100 p-3">
+                                            <i class="bi bi-gear fs-4 mb-2"></i>
+                                            <div>Settings</div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">
+                                    <i class="bi bi-clock-history me-2"></i>
+                                    Recent Activity
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon bg-primary">
+                                            <i class="bi bi-plus-circle text-white"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <strong>New user registered</strong>
+                                            <p class="text-muted mb-0">John Doe just created an account</p>
+                                            <small class="text-muted">2 minutes ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon bg-success">
+                                            <i class="bi bi-check-circle text-white"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <strong>Order completed</strong>
+                                            <p class="text-muted mb-0">Order #12345 has been processed</p>
+                                            <small class="text-muted">15 minutes ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon bg-warning">
+                                            <i class="bi bi-exclamation-triangle text-white"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <strong>System maintenance</strong>
+                                            <p class="text-muted mb-0">Scheduled maintenance at 2 AM</p>
+                                            <small class="text-muted">1 hour ago</small>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon bg-info">
+                                            <i class="bi bi-envelope text-white"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <strong>Email campaign sent</strong>
+                                            <p class="text-muted mb-0">Monthly newsletter sent to 1,234 subscribers</p>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/universal.js"></script>
+    
+    <!-- Theme Switcher JS -->
+    <script>
+        // Theme Switcher Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initThemeSwitcher();
+            loadSavedTheme();
+        });
+        
+        function initThemeSwitcher() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeColors = document.getElementById('themeColors');
+            const themeColorButtons = document.querySelectorAll('.theme-color');
+            
+            // Toggle theme color panel
+            themeToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                themeColors.classList.toggle('show');
+            });
+            
+            // Close theme panel when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!themeColors.contains(e.target) && !themeToggle.contains(e.target)) {
+                    themeColors.classList.remove('show');
+                }
+            });
+            
+            // Handle theme color selection
+            themeColorButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const themeName = this.dataset.theme;
+                    changeTheme(themeName);
+                    
+                    // Update active state
+                    themeColorButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Save theme preference
+                    localStorage.setItem('selectedTheme', themeName);
+                    
+                    // Close panel
+                    themeColors.classList.remove('show');
+                    
+                    // Show notification
+                    showThemeNotification(themeName);
+                });
+            });
+        }
+        
+        function changeTheme(themeName) {
+            // Remove all theme classes
+            document.body.classList.remove('theme-red', 'theme-blue', 'theme-green', 'theme-purple', 'theme-orange', 'theme-pink');
+            
+            // Add new theme class
+            document.body.classList.add('theme-' + themeName);
+            
+            // Update charts if they exist
+            if (window.salesChart) {
+                updateChartColors(window.salesChart, themeName);
+            }
+            if (window.donutChart) {
+                updateChartColors(window.donutChart, themeName);
+            }
+        }
+        
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem('selectedTheme') || 'red';
+            changeTheme(savedTheme);
+            
+            // Update active button
+            const activeButton = document.querySelector(`[data-theme="${savedTheme}"]`);
+            if (activeButton) {
+                document.querySelectorAll('.theme-color').forEach(btn => btn.classList.remove('active'));
+                activeButton.classList.add('active');
+            }
+        }
+        
+        function getThemeColors(themeName) {
+            const themeColors = {
+                red: { primary: '#dc3545', secondary: '#b91c1c', light: '#fecaca' },
+                blue: { primary: '#3b82f6', secondary: '#1d4ed8', light: '#bfdbfe' },
+                green: { primary: '#10b981', secondary: '#047857', light: '#a7f3d0' },
+                purple: { primary: '#8b5cf6', secondary: '#6d28d9', light: '#c4b5fd' },
+                orange: { primary: '#f59e0b', secondary: '#d97706', light: '#fde68a' },
+                pink: { primary: '#ec4899', secondary: '#be185d', light: '#fbcfe8' }
+            };
+            return themeColors[themeName] || themeColors.red;
+        }
+        
+        function updateChartColors(chart, themeName) {
+            const colors = getThemeColors(themeName);
+            
+            // Update chart options
+            chart.updateOptions({
+                colors: [colors.primary, colors.secondary, colors.light],
+                theme: {
+                    palette: 'palette1'
+                }
+            });
+        }
+        
+        function showThemeNotification(themeName) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success alert-dismissible fade show position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 250px;';
+            notification.innerHTML = `
+                <i class="bi bi-check-circle me-2"></i>
+                Theme changed to <strong>${themeName.charAt(0).toUpperCase() + themeName.slice(1)}</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Add to document
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification && notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+        
+        // Export functions for chart updates
+        window.changeTheme = changeTheme;
+        window.getThemeColors = getThemeColors;
+    </script>
+</body>
+</html>
